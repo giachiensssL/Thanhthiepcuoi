@@ -446,3 +446,172 @@ export const ScallopedSongHyMedallion: React.FC<SvgProps> = ({ className = 'w-44
     </g>
   </svg>
 );
+
+/** Lush Botanical Floral & Leaf Side Garland for flanking Chapter 02 arch */
+export const SideBotanicalFloral: React.FC<SvgProps & { flip?: boolean }> = ({
+  className = 'w-40 h-80',
+  flip = false,
+}) => (
+  <svg
+    viewBox="0 0 240 460"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    className={`pointer-events-none select-none ${flip ? '-scale-x-100' : ''} ${className}`}
+    aria-hidden="true"
+  >
+    {/* Graceful cascading main stem & gold accent tendril */}
+    <path
+      d="M28 430 C44 352, 82 288, 76 218 C70 150, 114 82, 198 34"
+      stroke="#6B7F64"
+      strokeWidth="1.6"
+      strokeOpacity="0.68"
+      strokeLinecap="round"
+    />
+    <path
+      d="M52 380 C104 334, 134 276, 128 214 C124 166, 146 116, 190 76"
+      stroke="#8FA187"
+      strokeWidth="1.2"
+      strokeOpacity="0.58"
+      strokeLinecap="round"
+    />
+    <path
+      d="M68 250 C112 232, 148 202, 174 162"
+      stroke="#D8B36A"
+      strokeWidth="1"
+      strokeOpacity="0.65"
+      strokeLinecap="round"
+    />
+    <path
+      d="M42 326 C26 266, 28 192, 62 128"
+      stroke="#8FA187"
+      strokeWidth="1.15"
+      strokeOpacity="0.55"
+      strokeLinecap="round"
+    />
+
+    {/* Layered Sage & Olive Botanical Leaves */}
+    {[
+      { x: 170, y: 42, r: -28, s: 0.95, tone: '#7E9276' },
+      { x: 146, y: 66, r: 24, s: 1.0, tone: '#5E7358' },
+      { x: 120, y: 86, r: -46, s: 1.05, tone: '#8FA287' },
+      { x: 162, y: 102, r: 14, s: 0.88, tone: '#7E9276' },
+      { x: 96, y: 118, r: -22, s: 1.12, tone: '#5E7358' },
+      { x: 64, y: 144, r: -58, s: 0.95, tone: '#98AA90' },
+      { x: 132, y: 148, r: 28, s: 1.05, tone: '#7E9276' },
+      { x: 158, y: 184, r: 12, s: 0.92, tone: '#5E7358' },
+      { x: 88, y: 188, r: -40, s: 1.15, tone: '#8FA287' },
+      { x: 52, y: 206, r: -72, s: 1.0, tone: '#5E7358' },
+      { x: 118, y: 232, r: 30, s: 1.08, tone: '#7E9276' },
+      { x: 74, y: 256, r: -30, s: 1.12, tone: '#98AA90' },
+      { x: 40, y: 282, r: -64, s: 1.02, tone: '#5E7358' },
+      { x: 108, y: 292, r: 18, s: 1.05, tone: '#7E9276' },
+      { x: 86, y: 334, r: 34, s: 1.0, tone: '#8FA287' },
+      { x: 46, y: 356, r: -44, s: 0.96, tone: '#5E7358' },
+      { x: 68, y: 392, r: 22, s: 0.9, tone: '#7E9276' },
+      { x: 34, y: 404, r: -36, s: 0.85, tone: '#98AA90' },
+    ].map((leaf, idx) => (
+      <g
+        key={idx}
+        transform={`translate(${leaf.x}, ${leaf.y}) rotate(${leaf.r}) scale(${leaf.s})`}
+      >
+        <path
+          d="M0 0 C10 -12, 28 -12, 38 0 C28 12, 10 12, 0 0 Z"
+          fill={leaf.tone}
+          fillOpacity="0.4"
+          stroke="#536453"
+          strokeWidth="0.7"
+          strokeOpacity="0.48"
+        />
+        <path
+          d="M2 0 L34 0"
+          stroke="#536453"
+          strokeWidth="0.55"
+          strokeOpacity="0.45"
+        />
+      </g>
+    ))}
+
+    {/* Hero Ivory & Blush Garden Roses */}
+    {[
+      { cx: 106, cy: 152, r: 25, center: '#D89691' },
+      { cx: 92, cy: 232, r: 29, center: '#C97A7E' },
+      { cx: 70, cy: 314, r: 23, center: '#D89691' },
+      { cx: 154, cy: 84, r: 18, center: '#DFABA4' },
+    ].map((rose, idx) => (
+      <g key={idx} transform={`translate(${rose.cx}, ${rose.cy})`}>
+        {[0, 60, 120, 180, 240, 300].map((deg) => (
+          <ellipse
+            key={deg}
+            cx="0"
+            cy={-rose.r * 0.42}
+            rx={rose.r * 0.56}
+            ry={rose.r * 0.46}
+            fill="#FBF6EC"
+            fillOpacity="0.96"
+            stroke="#D8B36A"
+            strokeWidth="0.75"
+            transform={`rotate(${deg})`}
+          />
+        ))}
+        <circle cx="0" cy="0" r={rose.r * 0.56} fill="#F3E5D2" stroke="#D8B36A" strokeWidth="0.7" />
+        <path
+          d={`M-${rose.r * 0.34} 0 C-${rose.r * 0.22} -${rose.r * 0.35}, ${rose.r * 0.22} -${rose.r * 0.35}, ${rose.r * 0.34} 0 C${rose.r * 0.18} ${rose.r * 0.32}, -${rose.r * 0.18} ${rose.r * 0.32}, -${rose.r * 0.34} 0 Z`}
+          fill="#FDF9F0"
+          stroke="#C5A779"
+          strokeWidth="0.7"
+        />
+        <circle cx="0" cy="0" r={rose.r * 0.2} fill={rose.center} fillOpacity="0.82" />
+      </g>
+    ))}
+
+    {/* 5-Petal Soft Peach & Dusty Rose Blossoms */}
+    {[
+      { cx: 138, cy: 204, s: 1.0 },
+      { cx: 58, cy: 268, s: 0.9 },
+      { cx: 118, cy: 102, s: 0.85 },
+      { cx: 100, cy: 364, s: 0.82 },
+    ].map((blossom, idx) => (
+      <g key={idx} transform={`translate(${blossom.cx}, ${blossom.cy}) scale(${blossom.s})`}>
+        {[0, 72, 144, 216, 288].map((deg) => (
+          <ellipse
+            key={deg}
+            cx="0"
+            cy="-9"
+            rx="5.4"
+            ry="7.8"
+            fill="#F4D4CE"
+            fillOpacity="0.78"
+            stroke="#C99B7B"
+            strokeWidth="0.6"
+            transform={`rotate(${deg})`}
+          />
+        ))}
+        <circle cx="0" cy="0" r="3" fill="#D8B36A" />
+      </g>
+    ))}
+
+    {/* Delicate Gold & Blush Buds */}
+    {[
+      { cx: 194, cy: 48, r: 5.5, fill: '#E9A6A0' },
+      { cx: 176, cy: 138, r: 4.5, fill: '#FBF5EA' },
+      { cx: 150, cy: 248, r: 5, fill: '#E9A6A0' },
+      { cx: 40, cy: 172, r: 4.5, fill: '#E9A6A0' },
+      { cx: 48, cy: 332, r: 4, fill: '#D8B36A' },
+      { cx: 112, cy: 398, r: 4.5, fill: '#E9A6A0' },
+      { cx: 168, cy: 168, r: 2.5, fill: '#D8B36A' },
+      { cx: 74, cy: 120, r: 2.5, fill: '#D8B36A' },
+      { cx: 132, cy: 298, r: 2.5, fill: '#D8B36A' },
+    ].map((bud, idx) => (
+      <circle
+        key={idx}
+        cx={bud.cx}
+        cy={bud.cy}
+        r={bud.r}
+        fill={bud.fill}
+        fillOpacity="0.82"
+        stroke="#C5A779"
+        strokeWidth="0.5"
+      />
+    ))}
+  </svg>
+);
