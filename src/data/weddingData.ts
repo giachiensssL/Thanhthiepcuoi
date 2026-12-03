@@ -133,10 +133,11 @@ export const WEDDING_DATA = {
     image: '/images/a7.webp',
     imageAlt: 'Giàng Thành và Hầu Phua trong không gian lễ đường cổ điển ấm áp ánh đèn',
     objectPosition: '50% 24%',
-    lat: 22.3965,
-    lng: 103.5045,
-    googleMapsUrl:
-      'https://www.google.com/maps/search/?api=1&query=B%E1%BA%A3n+Giang+Ma,+X%C3%A3+T%E1%BA%A3+L%C3%A8ng,+Lai+Ch%C3%A2u',
+    lat: 22.3918022880696,
+    lng: 103.5470649869117,
+    embedUrl:
+      'https://www.google.com/maps/embed?pb=!4v1796314564356!6m8!1m7!1seaJyTuU8exRTD6K1xNzpSg!2m2!1d22.3918022880696!2d103.5470649869117!3f293.6!4f-7.310000000000002!5f0.7820865974627469',
+    googleMapsUrl: 'https://www.google.com/maps?q=22.3918022880696,103.5470649869117',
     directions: [
       'Từ trung tâm thành phố Lai Châu di chuyển theo hướng Quốc lộ 4D về phía Xã Tả Lèng (Tam Đường).',
       'Rẽ vào lối dẫn lên Bản Giang Ma theo biển chỉ dẫn vào khu vực nhà trai.',
@@ -297,23 +298,15 @@ export const WEDDING_DATA = {
     accounts: [
       {
         id: 'groom-bank',
-        role: 'MỪNG CƯỚI CHÚ RỂ',
-        ownerName: 'GIANG THANH',
+        role: 'MỪNG CƯỚI ĐÔI UYÊN ƯƠNG',
+        ownerName: 'GIANG A THANH',
         bankName: 'Vietcombank',
-        accountNumber: '0011 0048 9271 00',
-        branch: 'Chi nhánh Lai Châu',
+        accountNumber: '1049568200',
+        branch: 'VietQR · Napas 247',
+        qrImage: '/images/vietqr-giang-a-thanh.jpg',
         note: 'Mừng cưới Giàng Thành & Hầu Phua',
       },
-      {
-        id: 'bride-bank',
-        role: 'MỪNG CƯỚI CÔ DÂU',
-        ownerName: 'HAU PHUA',
-        bankName: 'Agribank',
-        accountNumber: '7800 2051 4910 18',
-        branch: 'Chi nhánh Tả Lèng – Lai Châu',
-        note: 'Mừng cưới Giàng Thành & Hầu Phua',
-      },
-    ] as GiftAccount[],
+    ] as Array<GiftAccount & { qrImage: string }>,
   },
   thankYou: {
     title: 'Thank You',

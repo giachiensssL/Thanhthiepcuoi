@@ -69,7 +69,7 @@ export const Chapter02Couple: React.FC<Chapter02CoupleProps> = ({
       id="chapter-02"
       ref={sectionRef}
       aria-label="Chương 02: Giới thiệu cô dâu chú rể"
-      className="ivory-silk-texture paper-grain relative min-h-dvh overflow-hidden px-5 pt-16 pb-20 sm:px-8 sm:pt-20 md:px-12 lg:py-24"
+      className="ivory-silk-texture paper-grain relative overflow-hidden px-5 pt-12 pb-10 sm:px-8 sm:pt-16 sm:pb-14"
     >
       {/* Gentle drifting peach petals */}
       <FloatingPetals count={7} tone="light" />
@@ -183,10 +183,10 @@ export const Chapter02Couple: React.FC<Chapter02CoupleProps> = ({
 
       {/* Transition 02 Golden Thread Connector */}
       <div
-        className="pointer-events-none mx-auto mt-14 flex flex-col items-center gap-2 opacity-75"
+        className="pointer-events-none mx-auto mt-6 flex flex-col items-center opacity-75"
         aria-hidden="true"
       >
-        <div className="h-12 w-[1px] bg-gradient-to-b from-[#D8B36A] to-transparent" />
+        <div className="h-6 w-[1px] bg-gradient-to-b from-[#D8B36A] to-transparent" />
       </div>
     </section>
   );

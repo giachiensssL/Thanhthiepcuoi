@@ -14,7 +14,7 @@
   --color-blossom: #E9A6A0;
   --color-softwhite: #FFFDF8;
 
-  --font-display: "Cormorant Garamond", "Noto Serif", Georgia, serif;
+  --font-display: "Cinzel", "Cormorant Garamond", "Noto Serif", Georgia, serif;
   --font-script: "Fleur De Leah", "Great Vibes", "Cormorant Garamond", cursive;
   --font-invite-script: "Great Vibes", "Cormorant Garamond", cursive;
   --font-serif: "Noto Serif", Georgia, serif;
@@ -45,6 +45,8 @@ body {
   background-color: var(--hy-ivory);
   color: var(--hy-wood);
   overflow-x: clip;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "lnum" 1, "tnum" 1;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   -webkit-tap-highlight-color: transparent;
@@ -53,6 +55,11 @@ body {
 button,
 a {
   touch-action: manipulation;
+}
+
+/* Hide cross-origin iframes while modals are open to prevent compositor occlusion */
+body.hy-modal-open iframe {
+  visibility: hidden !important;
 }
 
 /* Fine art paper grain texture overlay */

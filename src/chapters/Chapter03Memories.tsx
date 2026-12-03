@@ -141,7 +141,7 @@ export const Chapter03Memories: React.FC = () => {
       id="chapter-03"
       ref={sectionRef}
       aria-label="Chương 03: Album Kỷ Niệm"
-      className="paper-grain relative overflow-hidden bg-[#FFFDF8] px-4 py-16 sm:px-8 sm:py-24"
+      className="paper-grain relative overflow-hidden bg-[#FFFDF8] px-4 py-12 sm:px-8 sm:py-16"
     >
       <div className="mx-auto max-w-[740px]">
         {/* Chapter Header */}
@@ -159,10 +159,10 @@ export const Chapter03Memories: React.FC = () => {
         </header>
 
         {/* 1. Một ảnh lớn toàn chiều rộng */}
-        <div className="mt-10 sm:mt-14">{renderEditorialPhoto(widePhoto, 0)}</div>
+        <div className="mt-8 sm:mt-10">{renderEditorialPhoto(widePhoto, 0)}</div>
 
         {/* Trích dẫn xen kẽ 1 */}
-        <blockquote className="mx-auto my-10 max-w-xl border-y border-[#D8B36A]/45 py-5 text-center font-serif text-sm italic leading-relaxed text-[#493023] sm:my-14 sm:py-7 sm:text-lg">
+        <blockquote className="mx-auto my-8 max-w-xl border-y border-[#D8B36A]/45 py-5 text-center font-serif text-sm italic leading-relaxed text-[#493023] sm:my-10 sm:py-6 sm:text-lg">
           {WEDDING_DATA.albumQuotes[0]}
         </blockquote>
 
@@ -171,13 +171,13 @@ export const Chapter03Memories: React.FC = () => {
           <div className="col-span-6">
             {renderEditorialPhoto(offsetA, 1)}
           </div>
-          <div className="col-span-6 mt-9 sm:mt-16">
+          <div className="col-span-6 mt-8 sm:mt-14">
             {renderEditorialPhoto(offsetB, 2)}
           </div>
         </div>
 
         {/* Trích dẫn xen kẽ 2 */}
-        <blockquote className="mx-auto my-10 max-w-xl border-y border-[#D8B36A]/45 py-5 text-center font-serif text-sm italic leading-relaxed text-[#493023] sm:my-14 sm:py-7 sm:text-lg">
+        <blockquote className="mx-auto my-8 max-w-xl border-y border-[#D8B36A]/45 py-5 text-center font-serif text-sm italic leading-relaxed text-[#493023] sm:my-10 sm:py-6 sm:text-lg">
           {WEDDING_DATA.albumQuotes[1]}
         </blockquote>
 

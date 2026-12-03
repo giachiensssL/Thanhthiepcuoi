@@ -33,11 +33,13 @@ const WEEKDAY_HEADERS = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
 interface Chapter05WeddingDayProps {
   guestName?: string;
   guestNote?: string;
+  hideMapEmbed?: boolean;
 }
 
 export const Chapter05WeddingDay: React.FC<Chapter05WeddingDayProps> = ({
   guestName,
   guestNote,
+  hideMapEmbed = false,
 }) => {
   const sectionRef = useRef<HTMLElement>(null);
   const calendarRef = useRef<HTMLDivElement>(null);
@@ -118,10 +120,6 @@ export const Chapter05WeddingDay: React.FC<Chapter05WeddingDayProps> = ({
     return () => ctx.revert();
   }, []);
 
-  const { lat, lng } = WEDDING_DATA.venue;
-  const osmEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=${lng - 0.02}%2C${
-    lat - 0.015
-  }%2C${lng + 0.02}%2C${lat + 0.015}&layer=mapnik&marker=${lat}%2C${lng}`;
   const markedDay = Number(WEDDING_DATA.ceremony.day);
 
   return (
@@ -129,7 +127,7 @@ export const Chapter05WeddingDay: React.FC<Chapter05WeddingDayProps> = ({
       id="chapter-05"
       ref={sectionRef}
       aria-label="Chương 05: Thông tin ngày cưới"
-      className="paper-grain relative overflow-hidden bg-[#FFFDF8] px-4 py-16 sm:px-8 sm:py-24"
+      className="paper-grain relative overflow-hidden bg-[#FFFDF8] px-4 py-12 sm:px-8 sm:py-16"
     >
       <div className="mx-auto max-w-[740px]">
         {/* Header */}
@@ -447,25 +445,32 @@ export const Chapter05WeddingDay: React.FC<Chapter05WeddingDayProps> = ({
             </div>
           </div>
 
-          {/* Embedded Map */}
-          <div className="mt-6 overflow-hidden border border-[#D8B36A]/45 bg-[#EADBC0]">
-            <iframe
-              title="Bản đồ Bản Giang Ma, Xã Tả Lèng, Tỉnh Lai Châu"
-              src={osmEmbedUrl}
-              loading="lazy"
-              className="h-60 w-full border-0 grayscale-[20%] sepia-[14%] sm:h-72"
-            />
+          {/* Embedded Google Maps Street View / Location */}
+          <div className="relative z-0 mt-6 h-64 isolate overflow-hidden border border-[#D8B36A]/45 bg-[#EADBC0] sm:h-80">
+            {!hideMapEmbed && (
+              <iframe
+                title="Địa điểm thực tế Lễ Thành Hôn – Bản Giang Ma, Xã Tả Lèng, Lai Châu"
+                src={WEDDING_DATA.venue.embedUrl}
+                width="600"
+                height="450"
+                style={{ border: 0 }}
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="strict-origin-when-cross-origin"
+                className="h-full w-full"
+              />
+            )}
           </div>
         </div>
       </div>
 
       {/* Transition 05 Bridge: Wax seal connector into Chapter 06 */}
-      <div className="pointer-events-none mt-16 flex flex-col items-center gap-2" aria-hidden="true">
-        <div className="h-10 w-[1px] bg-[#D8B36A]/70" />
-        <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[#D8B36A] bg-[#8F1728] font-serif text-xs text-[#ECD5A4]">
+      <div className="pointer-events-none mt-8 flex flex-col items-center gap-1.5" aria-hidden="true">
+        <div className="h-6 w-[1px] bg-[#D8B36A]/70" />
+        <span className="flex h-7 w-7 items-center justify-center rounded-full border border-[#D8B36A] bg-[#8F1728] font-serif text-xs text-[#ECD5A4]">
           囍
         </span>
-        <div className="h-10 w-[1px] bg-[#D8B36A]/70" />
+        <div className="h-6 w-[1px] bg-[#D8B36A]/70" />
       </div>
     </section>
   );

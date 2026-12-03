@@ -192,10 +192,10 @@ export const Chapter04LoveStory: React.FC<Chapter04LoveStoryProps> = ({
       id="chapter-04"
       ref={sectionRef}
       aria-label="Chương 04: Câu chuyện tình yêu"
-      className="paper-grain relative overflow-hidden bg-gradient-to-b from-[#E9DFD0] via-[#F7F3EA] to-[#E9DFD0] px-3 py-14 sm:px-8 sm:py-24"
+      className="paper-grain relative overflow-hidden bg-gradient-to-b from-[#E9DFD0] via-[#F7F3EA] to-[#E9DFD0] px-3 py-10 sm:px-8 sm:py-16"
     >
       {/* Surrounding Botanical Floral Arch Frame (consistent on both mobile & desktop) */}
-      <div className="relative mx-auto max-w-[1040px] pt-10 sm:pt-16 md:pt-20">
+      <div className="relative mx-auto max-w-[1040px] pt-8 sm:pt-12 md:pt-16">
         <div
           ref={archRef}
           className="pointer-events-none absolute -top-1 right-0 left-0 z-0 flex justify-center sm:-top-6"
@@ -206,7 +206,7 @@ export const Chapter04LoveStory: React.FC<Chapter04LoveStoryProps> = ({
         {/* Central Warm Ivory Scrapbook Poster (unified editorial column across mobile & desktop) */}
         <div
           ref={posterRef}
-          className="story-poster-timeline-scope paper-grain relative z-10 mx-auto max-w-[740px] border border-[#D8C7B3] bg-[#F7F3EA] px-3.5 pt-8 pb-10 shadow-[0_24px_64px_rgba(117,96,82,0.16)] sm:px-10 sm:pt-14 sm:pb-16"
+          className="story-poster-timeline-scope paper-grain relative z-10 mx-auto max-w-[740px] border border-[#D8C7B3] bg-[#F7F3EA] px-3.5 pt-7 pb-8 shadow-[0_24px_64px_rgba(117,96,82,0.16)] sm:px-10 sm:pt-12 sm:pb-12"
         >
           {/* Inner delicate champagne-gold hairline frame */}
           <div

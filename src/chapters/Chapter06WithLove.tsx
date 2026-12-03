@@ -32,54 +32,6 @@ interface RsvpRecord {
 
 const RSVP_STORAGE_KEY = 'hyduyen_rsvp_record_v1';
 
-/** Crisp vector QR matrix for bank transfer card */
-const BankQrSvg: React.FC<{ seed: string }> = ({ seed }) => {
-  const size = 15;
-  const cells: boolean[] = [];
-  let hash = 0;
-  for (let i = 0; i < seed.length; i++) {
-    hash = (hash * 31 + seed.charCodeAt(i)) >>> 0;
-  }
-  for (let r = 0; r < size; r++) {
-    for (let c = 0; c < size; c++) {
-      const inTopLeft = r < 4 && c < 4;
-      const inTopRight = r < 4 && c >= size - 4;
-      const inBottomLeft = r >= size - 4 && c < 4;
-      if (inTopLeft || inTopRight || inBottomLeft) {
-        const lr = r < 4 ? r : r - (size - 4);
-        const lc = c < 4 ? c : c - (size - 4);
-        cells.push(
-          lr === 0 || lr === 3 || lc === 0 || lc === 3 || (lr === 1 && lc === 1) || (lr === 2 && lc === 2),
-        );
-      } else {
-        hash = (hash * 1664525 + 1013904223) >>> 0;
-        cells.push((hash & 1) === 1);
-      }
-    }
-  }
-
-  return (
-    <svg
-      viewBox="0 0 150 150"
-      className="h-28 w-28 border border-[#D8B36A]/60 bg-[#FFFDF8] p-2"
-      aria-label="Mã QR chuyển khoản mừng cưới"
-    >
-      {cells.map((filled, idx) =>
-        filled ? (
-          <rect
-            key={idx}
-            x={(idx % size) * 10}
-            y={Math.floor(idx / size) * 10}
-            width="9"
-            height="9"
-            fill="#493023"
-          />
-        ) : null,
-      )}
-    </svg>
-  );
-};
-
 export const Chapter06WithLove: React.FC<Chapter06WithLoveProps> = ({ guestName }) => {
   // A. RSVP State
   const [rsvpName, setRsvpName] = useState(guestName);
@@ -198,7 +150,7 @@ export const Chapter06WithLove: React.FC<Chapter06WithLoveProps> = ({ guestName 
       aria-label="Chương 06: Xác nhận tham dự, Bình luận & Mừng cưới"
       className="ivory-silk-texture paper-grain relative overflow-hidden"
     >
-      <div className="mx-auto max-w-[740px] px-4 py-14 sm:px-8 sm:py-22">
+      <div className="mx-auto max-w-[740px] px-4 py-12 sm:px-8 sm:py-16">
         {/* Chapter Header */}
         <header className="mx-auto max-w-xl text-center">
           <p className="font-display text-[11px] tracking-[0.32em] text-[#8F1728] uppercase sm:text-xs">
@@ -558,11 +510,11 @@ export const Chapter06WithLove: React.FC<Chapter06WithLoveProps> = ({ guestName 
                   transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
                   className="mt-8 w-full overflow-hidden"
                 >
-                  <div className="grid gap-6 md:grid-cols-2">
+                  <div className="mx-auto max-w-sm">
                     {WEDDING_DATA.gifts.accounts.map((acc) => (
                       <div
                         key={acc.id}
-                        className="ivory-silk-texture flex flex-col items-center border border-[#D8B36A]/65 p-6 text-center"
+                        className="ivory-silk-texture flex flex-col items-center border border-[#D8B36A]/65 p-5 text-center shadow-[0_14px_34px_rgba(73,48,35,0.1)] sm:p-6"
                       >
                         <p className="font-display text-xs font-semibold tracking-[0.22em] text-[#8F1728] uppercase">
                           {acc.role}
@@ -574,8 +526,14 @@ export const Chapter06WithLove: React.FC<Chapter06WithLoveProps> = ({ guestName 
                           {acc.bankName} · {acc.branch}
                         </p>
 
-                        <div className="my-4">
-                          <BankQrSvg seed={acc.accountNumber} />
+                        <div className="my-4 w-full max-w-[230px] overflow-hidden border border-[#D8B36A]/60 bg-[#FFFDF8] p-1.5 shadow-sm">
+                          <img
+                            src={acc.qrImage}
+                            alt={`Mã QR Vietcombank ${acc.ownerName} - ${acc.accountNumber}`}
+                            loading="lazy"
+                            decoding="async"
+                            className="h-auto w-full object-contain"
+                          />
                         </div>
 
                         <p className="font-sans text-base font-semibold tracking-wider text-[#493023]">

@@ -45,6 +45,7 @@ export function App() {
   const [activeChapter, setActiveChapter] = useState<string>('chapter-02');
   const [scrollProgress, setScrollProgress] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [chromeModalOpen, setChromeModalOpen] = useState(false);
 
   // Sync audio playback state with HTML5 Audio events
   useEffect(() => {
@@ -213,7 +214,11 @@ export function App() {
         />
         <Chapter03Memories />
         <Chapter04LoveStory onContinueWeddingDay={() => handleJumpChapter('chapter-05')} />
-        <Chapter05WeddingDay guestName={guestName} guestNote={guestNote} />
+        <Chapter05WeddingDay
+          guestName={guestName}
+          guestNote={guestNote}
+          hideMapEmbed={chromeModalOpen}
+        />
         <Chapter06WithLove key={guestName || 'default'} guestName={guestName} />
       </main>
 
@@ -224,9 +229,11 @@ export function App() {
           activeChapter={activeChapter}
           scrollProgress={scrollProgress}
           isPlaying={isPlaying}
+          guestName={guestName}
           onTogglePlay={handleTogglePlay}
           onJumpChapter={handleJumpChapter}
           onReplayEnvelope={handleReplayEnvelope}
+          onModalChange={setChromeModalOpen}
         />
       )}
     </div>

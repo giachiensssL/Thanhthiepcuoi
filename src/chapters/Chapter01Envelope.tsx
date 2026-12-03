@@ -58,37 +58,40 @@ const CoverArtworkLayer: React.FC<{ guestName: string; side: 'left' | 'right' }>
       <EnvelopeFloralMandala flip className="h-32 w-full max-w-[480px] sm:h-40 md:h-44" />
     </div>
 
-    {/* Center Vertical Crimson Medallion Ribbon + Song Hỷ + Wedding Invitation */}
-    <div className="relative z-10 flex h-full w-full flex-col items-center justify-center px-4">
-      <div className="relative flex flex-col items-center rounded-full border border-[#D8B36A]/55 bg-gradient-to-b from-[#C71628] via-[#B41122] to-[#8F0E1B] px-7 pt-5 pb-8 shadow-[0_22px_52px_rgba(38,4,8,0.52)] sm:px-9 sm:pt-6 sm:pb-10">
+    {/* Center Song Hỷ Medallion + Wedding Invitation + Highlighted Guest Name (No rounded pill container) */}
+    <div className="relative z-10 flex h-full w-full flex-col items-center justify-center px-6">
+      <div className="relative flex flex-col items-center text-center">
         {/* Scalloped Circular Song Hỷ (囍) Crest */}
-        <ScallopedSongHyMedallion className="h-40 w-40 drop-shadow-[0_8px_18px_rgba(45,6,10,0.45)] sm:h-48 sm:w-48" />
+        <ScallopedSongHyMedallion className="h-40 w-40 drop-shadow-[0_12px_28px_rgba(38,4,8,0.55)] sm:h-48 sm:w-48" />
 
-        {/* Flowing "Wedding Invitation" script (No couple names on cover) */}
-        <div className="mt-3 text-center">
-          <p
-            style={{ fontFamily: 'var(--font-invite-script)' }}
-            className="text-3xl leading-[1.08] text-[#FFFDF8] drop-shadow-[0_2px_6px_rgba(45,6,10,0.4)] sm:text-4xl"
-          >
-            Wedding
-            <span className="block -mt-1">Invitation</span>
-          </p>
+        {/* Flowing "Wedding Invitation" script */}
+        <p
+          style={{ fontFamily: 'var(--font-invite-script)' }}
+          className="mt-4 text-4xl leading-[1.06] text-[#FFFDF8] drop-shadow-[0_3px_10px_rgba(38,4,8,0.55)] sm:text-5xl"
+        >
+          Wedding
+          <span className="-mt-1 block">Invitation</span>
+        </p>
 
-          {guestName && (
-            <div className="mt-2.5 border-t border-[#D8B36A]/45 pt-2">
-              <span className="block font-sans text-[9px] tracking-[0.24em] text-[#ECD5A4] uppercase">
+        {guestName && (
+          <div className="mt-5 flex flex-col items-center">
+            <div className="flex items-center gap-3">
+              <span className="h-[1px] w-10 bg-gradient-to-r from-transparent to-[#ECD5A4]" />
+              <span className="font-sans text-[10px] font-medium tracking-[0.3em] text-[#ECD5A4] uppercase">
                 Trân trọng kính mời
               </span>
-              <span className="mt-0.5 block font-display text-base font-semibold tracking-wide text-[#FFFDF8]">
-                {guestName}
-              </span>
+              <span className="h-[1px] w-10 bg-gradient-to-l from-transparent to-[#ECD5A4]" />
             </div>
-          )}
+            <p className="mt-2 font-display text-3xl font-semibold tracking-[0.06em] text-[#FFFDF8] drop-shadow-[0_2px_12px_rgba(236,213,164,0.45)] sm:text-4xl">
+              {guestName}
+            </p>
+            <div className="mt-2 h-[1px] w-28 bg-gradient-to-r from-transparent via-[#D8B36A] to-transparent" />
+          </div>
+        )}
 
-          <p className="mt-2.5 font-serif text-[11px] italic tracking-[0.08em] text-[#ECD5A4]">
-            {WEDDING_DATA.brand.tagline}
-          </p>
-        </div>
+        <p className="mt-4 font-serif text-xs italic tracking-[0.08em] text-[#ECD5A4]/90 drop-shadow">
+          {WEDDING_DATA.brand.tagline}
+        </p>
       </div>
     </div>
   </div>
