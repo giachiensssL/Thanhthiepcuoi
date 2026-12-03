@@ -147,13 +147,13 @@ export const WEDDING_DATA = {
   album: [
     {
       id: 'photo-1',
-      src: '/images/a13.webp',
-      alt: 'Giàng Thành và Hầu Phua trong trang phục cưới truyền thống dân tộc đầy tự hào',
-      caption: 'Nét đẹp truyền thống trong ngày chung đôi',
-      chapterNote: '01 · Bản sắc',
-      objectPosition: '50% 16%',
+      src: '/images/a7.webp',
+      alt: 'Giàng Thành và Hầu Phua trao nhau ánh nhìn trìu mến bên khung cửa cổ điển',
+      caption: 'Ánh nhìn dịu dàng trong không gian hỷ sự ấm áp',
+      chapterNote: '01 · Hẹn ước',
+      objectPosition: '56% 52%',
       layout: 'wide',
-      aspectClass: 'aspect-[4/3] sm:aspect-[16/10]',
+      aspectClass: 'aspect-square sm:aspect-[5/4]',
     },
     {
       id: 'photo-2',

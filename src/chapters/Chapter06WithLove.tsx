@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Check, Clock, Copy, Gift, Heart, MessageCircleHeart, Send } from 'lucide-react';
+import { Check, Copy, Gift, Heart, Send } from 'lucide-react';
 import { WEDDING_DATA } from '../data/weddingData';
 import {
   CinnabarSeal,
@@ -9,14 +9,7 @@ import {
   FloatingPetals,
   SongHyCrest,
 } from '../components/Ornaments';
-import {
-  fetchWishes,
-  formatRelativeTime,
-  loadLocalWishes,
-  postWish,
-  subscribeRealtimeWishes,
-  type RealtimeWishEntry,
-} from '../services/guestbookService';
+import { postWish, type RealtimeWishEntry } from '../services/guestbookService';
 
 interface Chapter06WithLoveProps {
   guestName: string;
@@ -76,35 +69,13 @@ export const Chapter06WithLove: React.FC<Chapter06WithLoveProps> = ({ guestName 
     }
   };
 
-  // B. Real-Time Comments & Wishes (zero demo guest data)
-  const [wishes, setWishes] = useState<RealtimeWishEntry[]>(() => loadLocalWishes());
+  // B. Real-Time Comments & Wishes (zero demo guest data; streamed on left overlay)
   const [wishName, setWishName] = useState(guestName);
   const [wishRelation, setWishRelation] = useState('');
   const [wishText, setWishText] = useState('');
   const [wishError, setWishError] = useState<string | null>(null);
+  const [wishSentMessage, setWishSentMessage] = useState<string | null>(null);
   const [submittingWish, setSubmittingWish] = useState(false);
-  const [nowMs, setNowMs] = useState<number>(() => Date.now());
-
-  // Live ticker every 15s for relative timestamps ("Vừa xong" -> "1 phút trước" -> ...)
-  useEffect(() => {
-    const tick = window.setInterval(() => setNowMs(Date.now()), 15000);
-    return () => window.clearInterval(tick);
-  }, []);
-
-  // Load & subscribe to real-time updates (BroadcastChannel / storage / optional API)
-  useEffect(() => {
-    let active = true;
-    void fetchWishes().then((list) => {
-      if (active) setWishes(list);
-    });
-    const unsub = subscribeRealtimeWishes((list) => {
-      if (active) setWishes(list);
-    });
-    return () => {
-      active = false;
-      unsub();
-    };
-  }, []);
 
   const handleWishSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -113,6 +84,7 @@ export const Chapter06WithLove: React.FC<Chapter06WithLoveProps> = ({ guestName 
       return;
     }
     setWishError(null);
+    setWishSentMessage(null);
     setSubmittingWish(true);
 
     const newEntry: RealtimeWishEntry = {
@@ -123,11 +95,11 @@ export const Chapter06WithLove: React.FC<Chapter06WithLoveProps> = ({ guestName 
       createdAt: Date.now(),
     };
 
-    const updated = await postWish(newEntry);
-    setWishes(updated);
-    setNowMs(Date.now());
+    await postWish(newEntry);
     setWishText('');
     setSubmittingWish(false);
+    setWishSentMessage('Đã gửi lời chúc thành công ♥');
+    window.setTimeout(() => setWishSentMessage(null), 3000);
   };
 
   // C. Wedding Gift Box State
@@ -367,6 +339,11 @@ export const Chapter06WithLove: React.FC<Chapter06WithLoveProps> = ({ guestName 
                   {wishError}
                 </p>
               )}
+              {wishSentMessage && (
+                <p role="status" className="text-xs font-medium text-[#8F1728]">
+                  {wishSentMessage}
+                </p>
+              )}
               <button
                 type="submit"
                 disabled={submittingWish}
@@ -376,66 +353,6 @@ export const Chapter06WithLove: React.FC<Chapter06WithLoveProps> = ({ guestName 
                 <span>{submittingWish ? 'Đang gửi...' : 'Gửi Bình Luận & Lời Chúc'}</span>
               </button>
             </form>
-
-            {/* Real-Time Comments Stream */}
-            <div className="mt-7 border-t border-[#D8B36A]/35 pt-5">
-              <div className="mb-4 flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#493023]">
-                  <MessageCircleHeart className="h-3.5 w-3.5 text-[#8F1728]" />
-                  <span>Lời chúc đã gửi ({wishes.length})</span>
-                </span>
-                <span className="inline-flex items-center gap-1 text-[11px] text-[#6F5140]">
-                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#8F1728]" />
-                  Thời gian thực
-                </span>
-              </div>
-
-              {wishes.length === 0 ? (
-                <div className="border border-dashed border-[#D8B36A]/60 bg-[#F5EBD8]/40 px-4 py-6 text-center">
-                  <p className="font-serif text-xs italic text-[#6F5140] sm:text-sm">
-                    Chưa có bình luận nào — hãy là người đầu tiên gửi lời chúc phúc tới{' '}
-                    {WEDDING_DATA.couple.groom.shortName} &amp; {WEDDING_DATA.couple.bride.shortName}.
-                  </p>
-                </div>
-              ) : (
-                <div className="max-h-80 space-y-4 overflow-y-auto pr-1">
-                  {wishes.map((w) => {
-                    const { relative, exact } = formatRelativeTime(w.createdAt, nowMs);
-                    return (
-                      <motion.article
-                        key={w.id}
-                        initial={{ opacity: 0, y: 8 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        className="border-b border-[#D8B36A]/35 pb-3.5 last:border-b-0"
-                      >
-                        <div className="flex flex-wrap items-baseline justify-between gap-2">
-                          <div className="flex items-baseline gap-2">
-                            <h4 className="font-serif text-sm font-semibold text-[#493023]">
-                              {w.name}
-                            </h4>
-                            {w.relation && (
-                              <span className="rounded-full bg-[#F5EBD8] px-2 py-0.5 text-[10px] text-[#6F5140]">
-                                {w.relation}
-                              </span>
-                            )}
-                          </div>
-                          <span
-                            title={exact}
-                            className="inline-flex shrink-0 items-center gap-1 text-[11px] text-[#6F5140]"
-                          >
-                            <Clock className="h-3 w-3 text-[#B08B42]" />
-                            {relative}
-                          </span>
-                        </div>
-                        <p className="mt-1.5 text-xs leading-relaxed text-[#493023]/90 sm:text-sm">
-                          {w.message}
-                        </p>
-                      </motion.article>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
           </div>
         </div>
 
