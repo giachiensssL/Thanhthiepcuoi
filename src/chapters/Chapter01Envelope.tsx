@@ -39,12 +39,12 @@ const CoverArtworkLayer: React.FC<{ guestName: string; side: 'left' | 'right' }>
 
     {/* Full-bleed edge-to-edge on mobile (736:1583); proportioned 736:1103 framed sheet on tablet/desktop */}
     <div className="relative h-full w-full overflow-hidden sm:h-auto sm:aspect-[736/1103] sm:w-[min(92vw,calc(90dvh*0.6673))] sm:max-w-[540px] sm:border sm:border-[#D8B36A]/45 sm:shadow-[0_24px_60px_rgba(38,4,8,0.55)]">
-      {/* Mobile full-screen crimson artwork (keeps exact border, cranes & pink lotus) */}
+      {/* Mobile full-screen crimson artwork (keeps exact border & pink lotus; cranes rendered on animated layer) */}
       <img
         src="/images/hoavanphongthu-mobile-red.webp"
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover object-center sm:hidden"
+        className="pointer-events-none absolute inset-0 h-full w-full select-none object-fill sm:hidden"
       />
       {/* Tablet / Desktop crimson artwork */}
       <img
@@ -101,6 +101,8 @@ export const Chapter01Envelope: React.FC<Chapter01EnvelopeProps> = ({
   const containerRef = useRef<HTMLDivElement>(null);
   const leftDoorRef = useRef<HTMLDivElement>(null);
   const rightDoorRef = useRef<HTMLDivElement>(null);
+  const cardOverlayRef = useRef<HTMLDivElement>(null);
+  const cranesRef = useRef<HTMLImageElement>(null);
   const seamGlowRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [opening, setOpening] = useState(false);
@@ -112,6 +114,16 @@ export const Chapter01Envelope: React.FC<Chapter01EnvelopeProps> = ({
     const ctx = gsap.context(() => {
       gsap.set([leftDoorRef.current, rightDoorRef.current], { xPercent: 0, opacity: 1 });
       gsap.set(seamGlowRef.current, { opacity: 0, scaleY: 0.4 });
+      if (cranesRef.current) {
+        gsap.set(cranesRef.current, {
+          x: 0,
+          y: 0,
+          rotation: 0,
+          scale: 1,
+          scaleY: 1,
+          opacity: 1,
+        });
+      }
 
       gsap.fromTo(
         containerRef.current,
@@ -173,12 +185,12 @@ export const Chapter01Envelope: React.FC<Chapter01EnvelopeProps> = ({
     window.setTimeout(() => window.cancelAnimationFrame(rafId), 1600);
   };
 
-  // Center-Split Sliding Doors Animation: pulls apart left & right from the center
+  // 1. Two cranes fly a full graceful circle & perch onto the pink lotus
+  // 2. Center-split sliding doors pull open smoothly from the middle
   const handleOpenEnvelope = () => {
     if (opening || isOpen) return;
     setOpening(true);
     onStartOpen?.();
-    triggerCenterSplitSparkles();
 
     const tl = gsap.timeline({
       onComplete: () => {
@@ -187,12 +199,53 @@ export const Chapter01Envelope: React.FC<Chapter01EnvelopeProps> = ({
       },
     });
 
-    tl.to(seamGlowRef.current, {
-      opacity: 0.9,
-      scaleY: 1,
-      duration: 0.25,
-      ease: 'power2.out',
-    })
+    const cardRect = cardOverlayRef.current?.getBoundingClientRect();
+    const cw = cardRect?.width ?? 390;
+    const ch = cardRect?.height ?? 844;
+    const isMob = window.innerWidth < 640;
+
+    // Flight end delta: start center (~80.8% W, ~12-17% H) -> lotus bud top (~48% W, ~71% mobile / ~61% desktop)
+    const dxEnd = -0.325 * cw;
+    const dyEnd = (isMob ? 0.59 : 0.44) * ch;
+    const flightProxy = { t: 0 };
+
+    if (cranesRef.current) {
+      tl.to(flightProxy, {
+        t: 1,
+        duration: 1.55,
+        ease: 'sine.inOut',
+        onUpdate: () => {
+          if (!cranesRef.current) return;
+          const t = flightProxy.t;
+          const easeT = t * t * (3 - 2 * t);
+          const loop = t * Math.PI * 2;
+          // Counter-clockwise circular loop around the invitation before landing softly on the lotus
+          const x = dxEnd * easeT - 0.32 * cw * Math.sin(loop);
+          const y =
+            dyEnd * easeT - 0.12 * ch * Math.sin(loop) + 0.1 * ch * (1 - Math.cos(loop));
+          const bankTilt = Math.sin(loop) * 14 * (1 - easeT * 0.65) - 6 * easeT;
+          const wingBeat = 1 - 0.06 * Math.abs(Math.sin(t * Math.PI * 7)) * (1 - easeT);
+          const perchScale = 1 - 0.24 * easeT;
+
+          gsap.set(cranesRef.current, {
+            x,
+            y,
+            rotation: bankTilt,
+            scale: perchScale,
+            scaleY: perchScale * wingBeat,
+          });
+        },
+      });
+    }
+
+    // Subtle sparkle & golden seam glow just as the cranes perch onto the lotus
+    tl.call(triggerCenterSplitSparkles, [], '+=0.08')
+      .to(seamGlowRef.current, {
+        opacity: 0.9,
+        scaleY: 1,
+        duration: 0.25,
+        ease: 'power2.out',
+      })
       .to(
         leftDoorRef.current,
         {
@@ -210,12 +263,27 @@ export const Chapter01Envelope: React.FC<Chapter01EnvelopeProps> = ({
           ease: 'power3.inOut',
         },
         '<',
-      )
-      .to(
-        seamGlowRef.current,
-        { opacity: 0, duration: 0.45, ease: 'power2.out' },
-        '-=0.4',
       );
+
+    if (cranesRef.current) {
+      // Cranes ride seamlessly out to the right perched with the lotus flower as doors open
+      tl.to(
+        cranesRef.current,
+        {
+          x: dxEnd + window.innerWidth * 0.52,
+          opacity: 0,
+          duration: 1.05,
+          ease: 'power3.inOut',
+        },
+        '<',
+      );
+    }
+
+    tl.to(
+      seamGlowRef.current,
+      { opacity: 0, duration: 0.45, ease: 'power2.out' },
+      '-=0.4',
+    );
   };
 
   if (isOpen) return null;
@@ -230,7 +298,7 @@ export const Chapter01Envelope: React.FC<Chapter01EnvelopeProps> = ({
       {/* Left Sliding Door (seamless before opening; no center line or drop shadow) */}
       <div
         ref={leftDoorRef}
-        className="absolute inset-y-0 left-0 w-1/2 overflow-hidden"
+        className="absolute inset-y-0 left-0 z-10 w-1/2 overflow-hidden"
       >
         <CoverArtworkLayer guestName={guestName} side="left" />
       </div>
@@ -238,16 +306,34 @@ export const Chapter01Envelope: React.FC<Chapter01EnvelopeProps> = ({
       {/* Right Sliding Door (seamless before opening; no center line or drop shadow) */}
       <div
         ref={rightDoorRef}
-        className="absolute inset-y-0 right-0 w-1/2 overflow-hidden"
+        className="absolute inset-y-0 right-0 z-10 w-1/2 overflow-hidden"
       >
         <CoverArtworkLayer guestName={guestName} side="right" />
+      </div>
+
+      {/* Unclipped Overlay Layer holding the Animated Flying Cranes directly over the card */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center p-0 sm:px-6 sm:py-6"
+      >
+        <div
+          ref={cardOverlayRef}
+          className="relative h-full w-full sm:h-auto sm:aspect-[736/1103] sm:w-[min(92vw,calc(90dvh*0.6673))] sm:max-w-[540px]"
+        >
+          <img
+            ref={cranesRef}
+            src="/images/cranes-pair.webp"
+            alt=""
+            className="pointer-events-none absolute top-[4.74%] left-[61.82%] aspect-[279/233] w-[37.91%] origin-center select-none will-change-transform sm:top-[6.8%]"
+          />
+        </div>
       </div>
 
       {/* Center Seam Golden Light Line (hidden until user clicks to open) */}
       <div
         ref={seamGlowRef}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-1/2 z-20 w-3 -translate-x-1/2 bg-gradient-to-b from-transparent via-[#ECD5A4] to-transparent opacity-0 blur-[3px]"
+        className="pointer-events-none absolute inset-y-0 left-1/2 z-[25] w-3 -translate-x-1/2 bg-gradient-to-b from-transparent via-[#ECD5A4] to-transparent opacity-0 blur-[3px]"
       />
 
       {/* Gold Sparkle Canvas Overlay */}
