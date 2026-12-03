@@ -294,15 +294,12 @@ export const WEDDING_DATA = {
     nextSupportText: 'Tiếp tục khám phá ngày trọng đại của chúng tôi.',
   },
   gifts: {
-    isDemoData: true,
-    demoNotice:
-      'Thông tin tài khoản mẫu (Demo) phục vụ trình diễn giao diện — vui lòng thay bằng số tài khoản thật của Giàng Thành & Hầu Phua trước khi phát hành chính thức.',
     accounts: [
       {
         id: 'groom-bank',
         role: 'MỪNG CƯỚI CHÚ RỂ',
-        ownerName: 'GIANG THANH (Demo)',
-        bankName: 'Vietcombank (Demo)',
+        ownerName: 'GIANG THANH',
+        bankName: 'Vietcombank',
         accountNumber: '0011 0048 9271 00',
         branch: 'Chi nhánh Lai Châu',
         note: 'Mừng cưới Giàng Thành & Hầu Phua',
@@ -310,40 +307,14 @@ export const WEDDING_DATA = {
       {
         id: 'bride-bank',
         role: 'MỪNG CƯỚI CÔ DÂU',
-        ownerName: 'HAU PHUA (Demo)',
-        bankName: 'Agribank (Demo)',
+        ownerName: 'HAU PHUA',
+        bankName: 'Agribank',
         accountNumber: '7800 2051 4910 18',
         branch: 'Chi nhánh Tả Lèng – Lai Châu',
         note: 'Mừng cưới Giàng Thành & Hầu Phua',
       },
     ] as GiftAccount[],
   },
-  initialWishes: [
-    {
-      id: 'wish-demo-1',
-      name: 'Anh Minh & Chị Lan (Demo)',
-      message:
-        'Chúc Giàng Thành và Hầu Phua trăm năm hạnh phúc, thuận hòa êm ấm và luôn rạng rỡ bên nhau!',
-      date: '02/12/2026',
-      isDemo: true,
-    },
-    {
-      id: 'wish-demo-2',
-      name: 'Nhóm Bạn Bản Giang Ma (Demo)',
-      message:
-        'Hẹn gặp hai bạn chiều Thứ Hai 14/12 tại nhà trai! Chúc đôi uyên ương mãi trọn nghĩa phu thê.',
-      date: '01/12/2026',
-      isDemo: true,
-    },
-    {
-      id: 'wish-demo-3',
-      name: 'Gia đình Cô Chú Tả Lèng (Demo)',
-      message:
-        'Chúc hai cháu tân hôn đại cát, xây dựng tổ ấm bình an và hạnh phúc viên mãn.',
-      date: '29/11/2026',
-      isDemo: true,
-    },
-  ] as GuestbookEntry[],
   thankYou: {
     title: 'Thank You',
     message: 'Sự hiện diện của Quý Khách là niềm vinh dự của gia đình chúng tôi.',

@@ -30,7 +30,15 @@ function getCountdown(targetIso: string): CountdownParts {
 
 const WEEKDAY_HEADERS = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
 
-export const Chapter05WeddingDay: React.FC = () => {
+interface Chapter05WeddingDayProps {
+  guestName?: string;
+  guestNote?: string;
+}
+
+export const Chapter05WeddingDay: React.FC<Chapter05WeddingDayProps> = ({
+  guestName,
+  guestNote,
+}) => {
   const sectionRef = useRef<HTMLElement>(null);
   const calendarRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<HTMLDivElement>(null);
@@ -176,9 +184,19 @@ export const Chapter05WeddingDay: React.FC = () => {
             <p className="font-display text-sm font-semibold tracking-[0.28em] text-[#8F1728] uppercase">
               {WEDDING_DATA.ceremony.invitationBlock.heading}
             </p>
+            {guestName && (
+              <p className="mt-2 font-display text-2xl font-semibold tracking-wide text-[#493023] sm:text-3xl">
+                {guestName}
+              </p>
+            )}
             <p className="mt-2 text-sm text-[#493023]">
               {WEDDING_DATA.ceremony.invitationBlock.intro}
             </p>
+            {guestNote && (
+              <p className="mx-auto mt-2 max-w-md font-serif text-xs italic text-[#6F5140]">
+                “{guestNote}”
+              </p>
+            )}
 
             <div className="mt-5 space-y-1">
               <p className="font-script text-4xl leading-[1.2] text-[#9E2E3C] sm:text-5xl">
