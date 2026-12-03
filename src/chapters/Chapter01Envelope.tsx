@@ -113,16 +113,11 @@ export const Chapter01Envelope: React.FC<Chapter01EnvelopeProps> = ({
   const crane2WingRRef = useRef<HTMLImageElement>(null);
   const seamGlowRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const flapAmpRef = useRef<number>(0.72);
-  const flapSpeedRef = useRef<number>(1.0);
   const [opening, setOpening] = useState(false);
 
   // Subtle entrance when mounted / replayed
   useEffect(() => {
     if (isOpen) return;
-
-    flapAmpRef.current = 0.72;
-    flapSpeedRef.current = 1.0;
 
     const ctx = gsap.context(() => {
       gsap.set([leftDoorRef.current, rightDoorRef.current], { xPercent: 0, opacity: 1 });
@@ -147,7 +142,7 @@ export const Chapter01Envelope: React.FC<Chapter01EnvelopeProps> = ({
     return () => ctx.revert();
   }, [isOpen]);
 
-  // Continuous, slow, silky-smooth articulated wing-flapping physics (not just sliding an image)
+  // Continuous, slow, silky-smooth in-place wing-flapping (zero tearing, zero circular flight)
   useEffect(() => {
     if (isOpen) return;
 
@@ -159,9 +154,8 @@ export const Chapter01Envelope: React.FC<Chapter01EnvelopeProps> = ({
       const dt = Math.min(0.05, (now - lastTime) / 1000);
       lastTime = now;
 
-      // Slow majestic crane stroke (~1.5s full beat idle, ~1.1s while circling)
-      phase += dt * ((Math.PI * 2) / 1.5) * flapSpeedRef.current;
-      const amp = flapAmpRef.current;
+      // Slow, tranquil crane wingstroke (~1.7s full gentle beat)
+      phase += dt * ((Math.PI * 2) / 1.7);
 
       const applyCrane = (
         groupEl: HTMLDivElement | null,
@@ -176,27 +170,27 @@ export const Chapter01Envelope: React.FC<Chapter01EnvelopeProps> = ({
 
         if (wingREl) {
           gsap.set(wingREl, {
-            rotation: (-17 * s - 3) * amp,
-            scaleY: 1 - 0.34 * (0.5 - 0.5 * s) * amp,
-            skewX: 6 * c * amp,
+            rotation: -8.5 * s - 1,
+            scaleY: 1 - 0.18 * (0.5 - 0.5 * s),
+            skewX: 3.5 * c,
           });
         }
         if (wingLEl) {
           gsap.set(wingLEl, {
-            rotation: (16 * s + 3) * amp,
-            scaleY: 1 - 0.38 * (0.5 + 0.5 * s) * amp,
-            skewX: -7 * c * amp,
+            rotation: 8 * s + 1,
+            scaleY: 1 - 0.2 * (0.5 + 0.5 * s),
+            skewX: -4 * c,
           });
         }
         if (bodyEl) {
           gsap.set(bodyEl, {
-            y: -2.2 * Math.sin(p - 0.5) * amp,
+            y: -1.6 * Math.sin(p - 0.5),
           });
         }
         if (groupEl) {
           gsap.set(groupEl, {
-            y: -liftAmp * Math.sin(p - 0.45) * amp,
-            rotation: 2.2 * c * amp,
+            y: -liftAmp * Math.sin(p - 0.45),
+            rotation: 1.4 * c,
           });
         }
       };
@@ -207,16 +201,16 @@ export const Chapter01Envelope: React.FC<Chapter01EnvelopeProps> = ({
         crane1WingLRef.current,
         crane1WingRRef.current,
         phase,
-        3.2,
+        2.5,
       );
-      // Companion crane flaps with a natural 0.9 rad phase offset
+      // Companion crane flaps with a gentle phase offset
       applyCrane(
         crane2GroupRef.current,
         crane2BodyRef.current,
         crane2WingLRef.current,
         crane2WingRRef.current,
-        phase + 0.9,
-        2.4,
+        phase + 0.85,
+        2.0,
       );
 
       rafId = window.requestAnimationFrame(animateWings);
@@ -276,12 +270,12 @@ export const Chapter01Envelope: React.FC<Chapter01EnvelopeProps> = ({
     window.setTimeout(() => window.cancelAnimationFrame(rafId), 1600);
   };
 
-  // 1. Both articulated cranes flap slowly & soar in a gentle 360° circle before landing on the pink lotus
-  // 2. Center-split sliding doors pull open smoothly from the middle
+  // Center-Split Sliding Doors Animation: pulls apart left & right while cranes glide out with right door
   const handleOpenEnvelope = () => {
     if (opening || isOpen) return;
     setOpening(true);
     onStartOpen?.();
+    triggerCenterSplitSparkles();
 
     const tl = gsap.timeline({
       onComplete: () => {
@@ -290,61 +284,17 @@ export const Chapter01Envelope: React.FC<Chapter01EnvelopeProps> = ({
       },
     });
 
-    const cardRect = cardOverlayRef.current?.getBoundingClientRect();
-    const cw = cardRect?.width ?? 390;
-    const ch = cardRect?.height ?? 844;
-    const isMob = window.innerWidth < 640;
-
-    // Flight end delta: start top-right (~76% W, ~14-18% H) -> lotus bud top (~48% W, ~71% mobile / ~61% desktop)
-    const dxEnd = -0.28 * cw;
-    const dyEnd = (isMob ? 0.57 : 0.43) * ch;
-    const flightProxy = { t: 0 };
-
-    if (cranesRef.current) {
-      tl.to(flightProxy, {
-        t: 1,
-        duration: 3.1,
-        ease: 'sine.inOut',
-        onUpdate: () => {
-          if (!cranesRef.current) return;
-          const t = flightProxy.t;
-          const easeT = t * t * (3 - 2 * t);
-          const loop = t * Math.PI * 2;
-
-          // Smooth unhurried circular soar around the card before settling onto the lotus
-          const x = dxEnd * easeT - 0.31 * cw * Math.sin(loop);
-          const y =
-            dyEnd * easeT - 0.12 * ch * Math.sin(loop) + 0.1 * ch * (1 - Math.cos(loop));
-          const bankTilt = Math.sin(loop) * 14 * (1 - easeT * 0.6) - 5 * easeT;
-          const perchScale = 1 - 0.24 * easeT;
-
-          // Deepen wingbeats gently mid-flight, then soften smoothly into a serene perch on the lotus
-          flapAmpRef.current = t < 0.72 ? 0.85 + 0.3 * Math.sin((t / 0.72) * Math.PI) : Math.max(0.12, 0.85 * (1 - (t - 0.72) / 0.28));
-          flapSpeedRef.current = t < 0.75 ? 1.25 : Math.max(0.55, 1.25 - ((t - 0.75) / 0.25) * 0.7);
-
-          gsap.set(cranesRef.current, {
-            x,
-            y,
-            rotation: bankTilt,
-            scale: perchScale,
-          });
-        },
-      });
-    }
-
-    // Brief tranquil pause perched on the lotus, then sparkle & center-split open
-    tl.call(triggerCenterSplitSparkles, [], '+=0.32')
-      .to(seamGlowRef.current, {
-        opacity: 0.9,
-        scaleY: 1,
-        duration: 0.25,
-        ease: 'power2.out',
-      })
+    tl.to(seamGlowRef.current, {
+      opacity: 0.9,
+      scaleY: 1,
+      duration: 0.25,
+      ease: 'power2.out',
+    })
       .to(
         leftDoorRef.current,
         {
           xPercent: -103,
-          duration: 1.2,
+          duration: 1.15,
           ease: 'power3.inOut',
         },
         '-=0.05',
@@ -353,18 +303,17 @@ export const Chapter01Envelope: React.FC<Chapter01EnvelopeProps> = ({
         rightDoorRef.current,
         {
           xPercent: 103,
-          duration: 1.2,
+          duration: 1.15,
           ease: 'power3.inOut',
         },
         '<',
       );
 
     if (cranesRef.current) {
-      // Cranes ride gently out with the lotus on the right door as the invitation opens
       tl.to(
         cranesRef.current,
         {
-          x: dxEnd + window.innerWidth * 0.52,
+          x: window.innerWidth * 0.52,
           opacity: 0,
           duration: 1.1,
           ease: 'power3.inOut',
@@ -405,7 +354,7 @@ export const Chapter01Envelope: React.FC<Chapter01EnvelopeProps> = ({
         <CoverArtworkLayer guestName={guestName} side="right" />
       </div>
 
-      {/* Unclipped Overlay Layer holding the Articulated Flapping Cranes Pair (conhac.webp) */}
+      {/* Compact Articulated In-Place Flapping Cranes Pair (tucked cleanly in upper-right crimson sky) */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center p-0 sm:px-6 sm:py-6"
@@ -416,7 +365,7 @@ export const Chapter01Envelope: React.FC<Chapter01EnvelopeProps> = ({
         >
           <div
             ref={cranesRef}
-            className="pointer-events-none absolute top-[3.6%] left-[55%] aspect-square w-[43%] origin-center select-none will-change-transform sm:top-[5.2%]"
+            className="pointer-events-none absolute top-[5.8%] left-[66%] aspect-square w-[27%] origin-center select-none will-change-transform sm:top-[8.2%] sm:left-[67%] sm:w-[25%]"
           >
             {/* Crane 2 (companion crane) */}
             <div ref={crane2GroupRef} className="absolute inset-0 will-change-transform">
