@@ -186,7 +186,12 @@ export const InviteGeneratorPage: React.FC<{ onBackToWedding: () => void }> = ({
                 <div className="mt-3 flex flex-wrap gap-2">
                   <button
                     type="button"
-                    onClick={() => handleCopy('live-link', previewUrl)}
+                    onClick={() =>
+                      handleCopy(
+                        'live-link',
+                        buildShareMessage(guestName.trim(), previewUrl, customNote.trim()),
+                      )
+                    }
                     className="inline-flex items-center gap-1.5 border border-[#8F1728] bg-[#8F1728] px-3.5 py-2 text-xs font-medium text-[#FFFDF8] transition-colors hover:bg-[#680E1B]"
                   >
                     {copiedId === 'live-link' ? (
@@ -277,7 +282,12 @@ export const InviteGeneratorPage: React.FC<{ onBackToWedding: () => void }> = ({
                     <div className="flex flex-wrap shrink-0 items-center gap-2">
                       <button
                         type="button"
-                        onClick={() => handleCopy(item.id, item.url)}
+                        onClick={() =>
+                          handleCopy(
+                            item.id,
+                            buildShareMessage(item.guestName, item.url, item.customNote),
+                          )
+                        }
                         className="inline-flex items-center gap-1 border border-[#8F1728] bg-[#8F1728] px-3 py-1.5 text-[11px] font-medium text-[#FFFDF8] transition-colors hover:bg-[#680E1B]"
                       >
                         {copiedId === item.id ? (
