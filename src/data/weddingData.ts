@@ -231,9 +231,9 @@ export const WEDDING_DATA = {
       'Mỗi câu chuyện tình yêu đều mang một vẻ đẹp riêng, và câu chuyện của chúng tôi là điều trân quý nhất.',
     milestones: [
       {
-        id: 'ms-2019',
+        id: 'ms-01',
         code: 'MILESTONE 01 · THE FIRST MEETING',
-        year: '2019',
+        year: '01',
         enTitle: 'THE FIRST MEETING',
         viTitle: 'LẦN ĐẦU GẶP GỠ',
         location: 'Khởi đầu bình dị',
@@ -244,9 +244,9 @@ export const WEDDING_DATA = {
         objectPosition: '50% 16%',
       },
       {
-        id: 'ms-2021',
+        id: 'ms-02',
         code: 'MILESTONE 02 · THE BEGINNING',
-        year: '2021',
+        year: '02',
         enTitle: 'THE BEGINNING',
         viTitle: 'NGÀY CHÚNG MÌNH BẮT ĐẦU',
         location: 'Những rung động đầu tiên',
@@ -257,9 +257,9 @@ export const WEDDING_DATA = {
         objectPosition: '50% 15%',
       },
       {
-        id: 'ms-2023',
+        id: 'ms-03',
         code: 'MILESTONE 03 · GROWING TOGETHER',
-        year: '2023',
+        year: '03',
         enTitle: 'GROWING TOGETHER',
         viTitle: 'CÙNG NHAU TRƯỞNG THÀNH',
         location: 'Đồng hành qua tháng năm',
@@ -270,9 +270,9 @@ export const WEDDING_DATA = {
         objectPosition: '50% 16%',
       },
       {
-        id: 'ms-2026',
+        id: 'ms-04',
         code: 'MILESTONE 04 · THE PROMISE',
-        year: '2026',
+        year: '04',
         enTitle: 'THE PROMISE',
         viTitle: 'LỜI HỨA TRĂM NĂM',
         location: '14/12/2026 · Bản Giang Ma, Tả Lèng',

@@ -51,7 +51,7 @@ export const TimelineMilestone: React.FC<TimelineMilestoneProps> = ({
             src={milestone.image}
             alt={milestone.imageAlt}
             objectPosition={milestone.objectPosition}
-            caption={`${milestone.year} · ${milestone.viTitle}`}
+            caption={milestone.viTitle}
             onOpen={() => onSelectPhoto(index)}
           />
         </div>
@@ -65,11 +65,8 @@ export const TimelineMilestone: React.FC<TimelineMilestoneProps> = ({
             : 'col-start-8 order-2 pl-1.5 text-left sm:pl-8'
         }`}
       >
-        <p className="font-display text-xl font-semibold tracking-[0.1em] text-[#536453] sm:text-3xl sm:tracking-[0.14em]">
-          {milestone.year}
-        </p>
-        <p className="mt-0.5 font-display text-[9px] font-medium tracking-[0.16em] text-[#C5A779] uppercase sm:mt-1 sm:text-[11px] sm:tracking-[0.22em]">
-          {milestone.enTitle}
+        <p className="font-display text-[10px] font-medium tracking-[0.18em] text-[#C5A779] uppercase sm:text-xs sm:tracking-[0.22em]">
+          {milestone.year} · {milestone.enTitle}
         </p>
         <h3 className="mt-1 font-display text-xs font-semibold leading-snug tracking-[0.04em] text-[#756052] uppercase sm:mt-1.5 sm:text-xl sm:tracking-[0.06em]">
           {milestone.viTitle}

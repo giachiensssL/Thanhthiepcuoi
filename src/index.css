@@ -57,6 +57,15 @@ a {
   touch-action: manipulation;
 }
 
+/* Prevent iOS Safari / Zalo WebView auto-zoom when focusing form inputs */
+@media (max-width: 767px) {
+  input,
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}
+
 /* Hide cross-origin iframes while modals are open to prevent compositor occlusion */
 body.hy-modal-open iframe {
   visibility: hidden !important;

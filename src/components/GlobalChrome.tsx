@@ -10,9 +10,17 @@ import {
   Gift,
   Check,
   Copy,
+  Heart,
 } from 'lucide-react';
 import { CHAPTERS, WEDDING_DATA } from '../data/weddingData';
-import { postWish, type RealtimeWishEntry } from '../services/guestbookService';
+import {
+  fetchWishes,
+  formatRelativeTime,
+  loadLocalWishes,
+  postWish,
+  subscribeRealtimeWishes,
+  type RealtimeWishEntry,
+} from '../services/guestbookService';
 
 interface GlobalChromeProps {
   envelopeOpened: boolean;
@@ -25,6 +33,15 @@ interface GlobalChromeProps {
   onReplayEnvelope: () => void;
   onModalChange?: (open: boolean) => void;
 }
+
+interface FloatingHeart {
+  id: number;
+  offsetX: number;
+  scale: number;
+  duration: number;
+}
+
+const HEART_COUNT_KEY = 'hyduyen_heart_reactions_v1';
 
 export const GlobalChrome: React.FC<GlobalChromeProps> = ({
   envelopeOpened,
@@ -39,6 +56,30 @@ export const GlobalChrome: React.FC<GlobalChromeProps> = ({
 }) => {
   const [navOpen, setNavOpen] = useState(false);
   const [giftOpen, setGiftOpen] = useState(false);
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+
+  // Quick Wish Messaging Bar state
+  const [quickMessage, setQuickMessage] = useState('');
+  const [quickName, setQuickName] = useState(guestName);
+  const [composerExpanded, setComposerExpanded] = useState(false);
+  const [quickFeedback, setQuickFeedback] = useState<string | null>(null);
+  const [sendingQuick, setSendingQuick] = useState(false);
+
+  // Real-time Livestream Wishes Feed on the left
+  const [liveWishes, setLiveWishes] = useState<RealtimeWishEntry[]>(() => loadLocalWishes());
+  const [streamOffset, setStreamOffset] = useState(0);
+  const [nowMs, setNowMs] = useState(() => Date.now());
+
+  // Pink Heart Livestream Reaction state
+  const [floatingHearts, setFloatingHearts] = useState<FloatingHeart[]>([]);
+  const [heartCount, setHeartCount] = useState<number>(() => {
+    try {
+      const raw = localStorage.getItem(HEART_COUNT_KEY);
+      return raw ? Math.max(0, Number(raw) || 0) : 0;
+    } catch {
+      return 0;
+    }
+  });
 
   useEffect(() => {
     const isOpen = navOpen || giftOpen;
@@ -49,16 +90,70 @@ export const GlobalChrome: React.FC<GlobalChromeProps> = ({
       onModalChange?.(false);
     };
   }, [navOpen, giftOpen, onModalChange]);
-  const [copiedId, setCopiedId] = useState<string | null>(null);
 
-  // Quick Wish Messaging Bar state
-  const [quickMessage, setQuickMessage] = useState('');
-  const [quickName, setQuickName] = useState(guestName);
-  const [composerExpanded, setComposerExpanded] = useState(false);
-  const [quickFeedback, setQuickFeedback] = useState<string | null>(null);
-  const [sendingQuick, setSendingQuick] = useState(false);
+  // Sync real-time wishes for left-side livestream overlay
+  useEffect(() => {
+    let active = true;
+    void fetchWishes().then((list) => {
+      if (active) setLiveWishes(list);
+    });
+    const unsub = subscribeRealtimeWishes((list) => {
+      if (active) {
+        setLiveWishes(list);
+        setStreamOffset(0);
+      }
+    });
+    return () => {
+      active = false;
+      unsub();
+    };
+  }, []);
+
+  // Rotate livestream ticker gently & refresh relative timestamps
+  useEffect(() => {
+    const tick = window.setInterval(() => {
+      setNowMs(Date.now());
+      setStreamOffset((prev) => prev + 1);
+    }, 4500);
+    return () => window.clearInterval(tick);
+  }, []);
 
   const activeChapterObj = CHAPTERS.find((c) => c.id === activeChapter) ?? CHAPTERS[1];
+
+  // Pick up to 3 visible livestream items (newest first, gently cycling if > 3)
+  const visibleStreamWishes = (() => {
+    if (liveWishes.length === 0) return [];
+    if (liveWishes.length <= 3) return [...liveWishes].reverse();
+    const start = streamOffset % liveWishes.length;
+    const picked: RealtimeWishEntry[] = [];
+    for (let i = 0; i < 3; i += 1) {
+      picked.push(liveWishes[(start + i) % liveWishes.length]);
+    }
+    return picked.reverse();
+  })();
+
+  const handleSendPinkHeart = () => {
+    const nextCount = heartCount + 1;
+    setHeartCount(nextCount);
+    try {
+      localStorage.setItem(HEART_COUNT_KEY, String(nextCount));
+    } catch {
+      // ignore
+    }
+
+    const batch: FloatingHeart[] = Array.from({ length: 5 }, (_, idx) => ({
+      id: Date.now() + idx + Math.random(),
+      offsetX: (Math.random() - 0.5) * 44,
+      scale: 0.75 + Math.random() * 0.55,
+      duration: 1.5 + Math.random() * 0.8,
+    }));
+    setFloatingHearts((prev) => [...prev.slice(-18), ...batch]);
+
+    window.setTimeout(() => {
+      const ids = new Set(batch.map((b) => b.id));
+      setFloatingHearts((prev) => prev.filter((h) => !ids.has(h.id)));
+    }, 2500);
+  };
 
   const handleCopyAccount = async (id: string, acc: string) => {
     try {
@@ -98,13 +193,16 @@ export const GlobalChrome: React.FC<GlobalChromeProps> = ({
       message: cleanMsg,
       createdAt: Date.now(),
     };
-    await postWish(entry);
+    const updated = await postWish(entry);
+    setLiveWishes(updated);
+    setNowMs(Date.now());
+    setStreamOffset(0);
 
     setSendingQuick(false);
     setQuickMessage('');
     setComposerExpanded(false);
     setQuickFeedback('Đã gửi lời chúc thành công ♥');
-    window.setTimeout(() => setQuickFeedback(null), 2800);
+    window.setTimeout(() => setQuickFeedback(null), 2600);
   };
 
   return (
@@ -158,7 +256,47 @@ export const GlobalChrome: React.FC<GlobalChromeProps> = ({
         </aside>
       )}
 
-      {/* 3. Global Floating Control Bar + Quick Wish Messaging Bar + Small Gift Box */}
+      {/* 2B. Left-Side Livestream Real-Time Wishes Overlay (trôi bên trái như livestream) */}
+      {envelopeOpened && visibleStreamWishes.length > 0 && !composerExpanded && (
+        <div
+          aria-live="polite"
+          className="pointer-events-none fixed bottom-18 left-2.5 z-30 flex w-[182px] flex-col gap-1.5 sm:bottom-20 sm:left-5 sm:w-[270px]"
+          style={{
+            maskImage: 'linear-gradient(to bottom, transparent 0%, black 22%, black 100%)',
+            WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, black 22%, black 100%)',
+          }}
+        >
+          <AnimatePresence initial={false}>
+            {visibleStreamWishes.map((w, idx) => {
+              const { relative } = formatRelativeTime(w.createdAt, nowMs);
+              const hideOldestOnMobile =
+                visibleStreamWishes.length >= 3 && idx === 0 ? 'hidden sm:block' : '';
+              return (
+                <motion.div
+                  key={`${w.id}-${streamOffset}`}
+                  initial={{ opacity: 0, y: 18, scale: 0.96 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: -16 }}
+                  transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                  className={`${hideOldestOnMobile} rounded-xl border border-[#D8B36A]/45 bg-[#FFFDF8]/84 px-2.5 py-1.5 shadow-[0_6px_18px_rgba(73,48,35,0.12)] backdrop-blur-sm`}
+                >
+                  <div className="flex items-baseline justify-between gap-2">
+                    <span className="truncate font-serif text-[11px] font-semibold text-[#8F1728]">
+                      {w.name}
+                    </span>
+                    <span className="shrink-0 text-[9px] text-[#6F5140]">{relative}</span>
+                  </div>
+                  <p className="mt-0.5 line-clamp-2 text-[11px] leading-snug text-[#493023]">
+                    {w.message}
+                  </p>
+                </motion.div>
+              );
+            })}
+          </AnimatePresence>
+        </div>
+      )}
+
+      {/* 3. Global Floating Control Bar + Quick Wish Bar + Pink Heart + Small Gift Box */}
       <div className="pointer-events-none fixed right-0 bottom-3 left-0 z-40 flex flex-col items-center px-2.5 pb-[env(safe-area-inset-bottom)] sm:right-5 sm:bottom-5 sm:left-auto sm:items-end sm:px-0">
         {/* Feedback toast or compact Name drawer when composing a quick wish */}
         <AnimatePresence>
@@ -167,7 +305,7 @@ export const GlobalChrome: React.FC<GlobalChromeProps> = ({
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 8 }}
-              className="pointer-events-auto mb-2 w-full max-w-[390px] rounded-2xl border border-[#D8B36A]/70 bg-[#FFFDF8]/96 px-4 py-3 shadow-[0_14px_34px_rgba(73,48,35,0.2)] backdrop-blur-md"
+              className="pointer-events-auto mb-2 w-full max-w-[400px] rounded-2xl border border-[#D8B36A]/70 bg-[#FFFDF8]/96 px-4 py-3 shadow-[0_14px_34px_rgba(73,48,35,0.2)] backdrop-blur-md"
             >
               {composerExpanded && (
                 <div className="space-y-2">
@@ -190,7 +328,7 @@ export const GlobalChrome: React.FC<GlobalChromeProps> = ({
                     onChange={(e) => setQuickName(e.target.value)}
                     placeholder="Tên của bạn *"
                     aria-label="Tên người gửi lời chúc nhanh"
-                    className="w-full border-b border-[#D8B36A] bg-transparent py-1.5 text-xs text-[#493023] placeholder:text-[#6F5140]/55 focus:border-[#8F1728] focus:outline-none"
+                    className="w-full border-b border-[#D8B36A] bg-transparent py-1.5 text-[16px] text-[#493023] placeholder:text-[#6F5140]/55 focus:border-[#8F1728] focus:outline-none sm:text-xs"
                   />
                 </div>
               )}
@@ -208,7 +346,7 @@ export const GlobalChrome: React.FC<GlobalChromeProps> = ({
         </AnimatePresence>
 
         {/* Main Floating Dock */}
-        <div className="pointer-events-auto flex w-full max-w-[400px] items-center gap-1.5 rounded-full border border-[#D8B36A]/65 bg-[#FFFDF8]/95 p-1.5 shadow-[0_12px_32px_rgba(73,48,35,0.18)] backdrop-blur-md sm:w-auto sm:min-w-[380px]">
+        <div className="pointer-events-auto relative flex w-full max-w-[420px] items-center gap-1 rounded-full border border-[#D8B36A]/65 bg-[#FFFDF8]/95 p-1 shadow-[0_12px_32px_rgba(73,48,35,0.18)] backdrop-blur-md sm:w-auto sm:min-w-[410px] sm:gap-1.5 sm:p-1.5">
           {/* Music Toggle */}
           <button
             type="button"
@@ -221,14 +359,10 @@ export const GlobalChrome: React.FC<GlobalChromeProps> = ({
                 : 'bg-[#F5EBD8] text-[#8F1728] hover:bg-[#EADBC0]'
             }`}
           >
-            {isPlaying ? (
-              <Pause className="h-3.5 w-3.5" />
-            ) : (
-              <Music className="h-3.5 w-3.5" />
-            )}
+            {isPlaying ? <Pause className="h-3.5 w-3.5" /> : <Music className="h-3.5 w-3.5" />}
           </button>
 
-          {/* Quick Wish / Messaging Input Bar (when invitation is open) */}
+          {/* Quick Wish / Messaging Input Bar (16px font on mobile prevents iOS/Zalo auto-zoom) */}
           {envelopeOpened ? (
             <form
               onSubmit={handleQuickWishSubmit}
@@ -241,7 +375,7 @@ export const GlobalChrome: React.FC<GlobalChromeProps> = ({
                 onChange={(e) => setQuickMessage(e.target.value)}
                 placeholder="Gửi lời chúc..."
                 aria-label="Nhập lời chúc nhanh"
-                className="min-w-0 flex-1 bg-transparent text-xs text-[#493023] placeholder:text-[#6F5140]/65 focus:outline-none"
+                className="min-w-0 flex-1 bg-transparent text-[16px] leading-tight text-[#493023] placeholder:text-[#6F5140]/65 focus:outline-none sm:text-xs"
               />
               <button
                 type="submit"
@@ -258,7 +392,7 @@ export const GlobalChrome: React.FC<GlobalChromeProps> = ({
             </span>
           )}
 
-          {/* Small Red & Gold Gift Box Button right beside the wish bar */}
+          {/* Small Red & Gold Gift Box Button */}
           {envelopeOpened && (
             <button
               type="button"
@@ -271,6 +405,46 @@ export const GlobalChrome: React.FC<GlobalChromeProps> = ({
             </button>
           )}
 
+          {/* Pink Heart Livestream Reaction Button right beside the Gift Box */}
+          {envelopeOpened && (
+            <div className="relative shrink-0">
+              {/* Floating livestream pink hearts burst */}
+              <div className="pointer-events-none absolute bottom-10 left-1/2 -translate-x-1/2">
+                {floatingHearts.map((h) => (
+                  <motion.div
+                    key={h.id}
+                    initial={{ opacity: 0.95, y: 0, x: 0, scale: 0.5 }}
+                    animate={{
+                      opacity: 0,
+                      y: -150,
+                      x: h.offsetX,
+                      scale: h.scale,
+                    }}
+                    transition={{ duration: h.duration, ease: 'easeOut' }}
+                    className="absolute bottom-0 left-0 -translate-x-1/2"
+                  >
+                    <Heart className="h-5 w-5 fill-[#E85D75] text-[#E85D75] drop-shadow" />
+                  </motion.div>
+                ))}
+              </div>
+
+              <button
+                type="button"
+                onClick={handleSendPinkHeart}
+                aria-label="Thả tim chúc phúc"
+                title={`Thả tim chúc phúc (${heartCount})`}
+                className="relative flex h-9 w-9 items-center justify-center rounded-full border border-[#E9A6A0] bg-gradient-to-br from-[#FBE3E7] to-[#F3B8C2] text-[#D8345F] shadow-xs transition-transform hover:scale-105 active:scale-90"
+              >
+                <Heart className="h-4 w-4 fill-[#E84B70] text-[#E84B70]" />
+                {heartCount > 0 && (
+                  <span className="absolute -top-1.5 -right-1 rounded-full bg-[#D8345F] px-1 text-[9px] font-bold leading-tight text-[#FFFDF8] shadow-xs">
+                    {heartCount > 99 ? '99+' : heartCount}
+                  </span>
+                )}
+              </button>
+            </div>
+          )}
+
           {/* Chapter Navigation Drawer Button */}
           {envelopeOpened && (
             <button
@@ -281,7 +455,7 @@ export const GlobalChrome: React.FC<GlobalChromeProps> = ({
               className="flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-[#D8B36A]/50 bg-[#FFFDF8] px-2.5 text-[11px] font-medium text-[#493023] transition-colors hover:border-[#8F1728] hover:text-[#8F1728]"
             >
               <Compass className="h-3.5 w-3.5 shrink-0 text-[#8F1728]" />
-              <span className="hidden max-w-[92px] truncate sm:inline">
+              <span className="hidden max-w-[84px] truncate sm:inline">
                 {activeChapterObj.label}
               </span>
             </button>

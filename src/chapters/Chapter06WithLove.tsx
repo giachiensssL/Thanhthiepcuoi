@@ -452,53 +452,77 @@ export const Chapter06WithLove: React.FC<Chapter06WithLoveProps> = ({ guestName 
             hộp quà hỷ sự bên dưới.
           </p>
 
-          <div className="perspective-1600 mt-14 flex flex-col items-center">
+          <div className="perspective-1600 mt-16 flex flex-col items-center sm:mt-18">
             <button
               type="button"
               onClick={() => setGiftOpened((v) => !v)}
               aria-expanded={giftOpened}
               aria-label={giftOpened ? 'Đóng hộp quà mừng cưới' : 'Mở hộp quà mừng cưới'}
-              className="group relative flex h-40 w-44 cursor-pointer flex-col items-center justify-end focus:outline-none"
+              className="group relative flex h-48 w-56 cursor-pointer flex-col items-center justify-end focus:outline-none"
             >
+              {/* Soft warm gold ambient glow behind gift box */}
+              <div
+                aria-hidden="true"
+                className={`pointer-events-none absolute inset-x-4 bottom-2 h-32 rounded-full bg-[radial-gradient(circle,rgba(216,179,106,0.38)_0%,transparent_70%)] blur-xl transition-opacity duration-500 ${
+                  giftOpened ? 'opacity-100' : 'opacity-60 group-hover:opacity-95'
+                }`}
+              />
+
+              {/* 3D Sculpted Crimson Lacquer Lid + Satin Gold Bow */}
               <motion.div
                 animate={{
                   rotateX: giftOpened ? -115 : 0,
-                  y: giftOpened ? -26 : 0,
-                  opacity: giftOpened ? 0.85 : 1,
+                  y: giftOpened ? -14 : 0,
+                  opacity: giftOpened ? 0.88 : 1,
                 }}
-                transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-                className="preserve-3d relative z-20 h-10 w-44 origin-top rounded-t-sm border border-[#D8B36A]/75 bg-gradient-to-b from-[#9F1D30] to-[#8F1728] shadow-md"
+                transition={{ duration: 0.78, ease: [0.22, 1, 0.36, 1] }}
+                className="preserve-3d relative z-20 h-12 w-52 origin-top rounded-t-md border border-[#ECD5A4]/80 bg-gradient-to-b from-[#A91E32] via-[#8F1728] to-[#680E1B] shadow-[0_10px_24px_rgba(73,48,35,0.28)]"
               >
+                {/* Gold bevel highlight line */}
+                <div className="pointer-events-none absolute inset-x-2 top-1.5 h-[1px] bg-[#ECD5A4]/45" />
+
+                {/* Sculpted Double-Loop Satin Gold Bow */}
                 <motion.div
-                  animate={{ scale: giftOpened ? 0.4 : 1, opacity: giftOpened ? 0 : 1 }}
+                  animate={{ scale: giftOpened ? 0.35 : 1, opacity: giftOpened ? 0 : 1 }}
                   transition={{ duration: 0.35 }}
-                  className="absolute -top-5 left-1/2 flex -translate-x-1/2 items-center justify-center"
+                  className="absolute -top-7 left-1/2 flex -translate-x-1/2 items-end justify-center"
                 >
-                  <span className="h-5 w-7 -rotate-12 rounded-full border-2 border-[#D8B36A] bg-[#ECD5A4]/25" />
-                  <span className="h-3 w-3 rounded-full bg-[#D8B36A]" />
-                  <span className="h-5 w-7 rotate-12 rounded-full border-2 border-[#D8B36A] bg-[#ECD5A4]/25" />
+                  <span className="h-6 w-9 -rotate-18 rounded-full border-2 border-[#ECD5A4] bg-gradient-to-br from-[#F4DFB2] via-[#D8B36A] to-[#9E7830] shadow-md" />
+                  <span className="z-10 -mx-2 h-4 w-4 rounded-full border border-[#FFFDF8]/70 bg-gradient-to-b from-[#F4DFB2] to-[#B08B42] shadow-sm" />
+                  <span className="h-6 w-9 rotate-18 rounded-full border-2 border-[#ECD5A4] bg-gradient-to-bl from-[#F4DFB2] via-[#D8B36A] to-[#9E7830] shadow-md" />
                 </motion.div>
-                <div className="mx-auto h-full w-4 bg-gradient-to-r from-[#B08B42] via-[#ECD5A4] to-[#B08B42]" />
+
+                {/* Vertical satin gold ribbon across lid */}
+                <div className="mx-auto h-full w-5 bg-gradient-to-r from-[#A8823A] via-[#F2DCA9] to-[#A8823A] shadow-inner" />
               </motion.div>
 
-              <div className="red-silk-texture relative z-10 flex h-28 w-40 items-center justify-center border border-[#D8B36A]/65 shadow-[0_18px_36px_rgba(73,48,35,0.28)]">
+              {/* Beveled Imperial Red Velvet / Lacquer Base */}
+              <div className="red-silk-texture relative z-10 flex h-32 w-48 items-center justify-center rounded-b-md border border-[#D8B36A]/80 shadow-[0_22px_42px_rgba(73,48,35,0.32)] transition-transform duration-300 group-hover:-translate-y-0.5">
+                {/* Inner recessed antique-gold filigree frame */}
+                <div className="pointer-events-none absolute inset-2 border border-[#D8B36A]/40" />
+
+                {/* Unfastening horizontal & vertical satin gold ribbons */}
                 <motion.div
                   animate={{ scaleX: giftOpened ? 0 : 1, opacity: giftOpened ? 0 : 1 }}
-                  transition={{ duration: 0.35 }}
-                  className="absolute inset-y-0 w-4 bg-gradient-to-r from-[#B08B42] via-[#ECD5A4] to-[#B08B42]"
+                  transition={{ duration: 0.38 }}
+                  className="absolute inset-y-0 w-5 bg-gradient-to-r from-[#A8823A] via-[#F2DCA9] to-[#A8823A]"
                 />
                 <motion.div
                   animate={{ scaleY: giftOpened ? 0 : 1, opacity: giftOpened ? 0 : 1 }}
-                  transition={{ duration: 0.35 }}
-                  className="absolute inset-x-0 h-3 bg-gradient-to-b from-[#ECD5A4] to-[#B08B42]"
+                  transition={{ duration: 0.38 }}
+                  className="absolute inset-x-0 top-6 h-3.5 bg-gradient-to-b from-[#F2DCA9] via-[#D8B36A] to-[#A8823A]"
                 />
-                <div className="relative z-10 flex flex-col items-center">
-                  <Gift className="h-6 w-6 text-[#ECD5A4]" />
-                  <span className="mt-1 text-[10px] font-semibold tracking-[0.2em] text-[#FFFDF8] uppercase">
-                    {giftOpened ? 'Đóng Hộp' : 'Mở Hộp Quà'}
-                  </span>
+
+                {/* Raised Gold Song Hỷ Clasp Medallion */}
+                <div className="relative z-10 flex h-14 w-14 flex-col items-center justify-center rounded-full border-2 border-[#F4DFB2] bg-[radial-gradient(circle_at_35%_30%,#F6E4BA_0%,#D8B36A_55%,#9C762F_100%)] shadow-[0_6px_16px_rgba(32,4,8,0.45)]">
+                  <span className="font-serif text-lg font-bold text-[#680E1B]">囍</span>
                 </div>
               </div>
+
+              <span className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.2em] text-[#8F1728] uppercase">
+                <Gift className="h-3.5 w-3.5" />
+                <span>{giftOpened ? 'Đóng Hộp Quà' : 'Chạm Mở Hộp Quà'}</span>
+              </span>
             </button>
 
             <AnimatePresence>

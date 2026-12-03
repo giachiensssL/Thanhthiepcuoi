@@ -32,7 +32,7 @@ export const Chapter04LoveStory: React.FC<Chapter04LoveStoryProps> = ({
         id: m.id,
         src: m.image,
         alt: m.imageAlt,
-        caption: `${m.year} · ${m.viTitle} — ${m.narrative}`,
+        caption: `${m.viTitle} — ${m.narrative}`,
       })),
       {
         id: 'ms-final-heart',
