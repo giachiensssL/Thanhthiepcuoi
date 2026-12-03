@@ -526,13 +526,13 @@ export const Chapter06WithLove: React.FC<Chapter06WithLoveProps> = ({ guestName 
                           {acc.bankName} · {acc.branch}
                         </p>
 
-                        <div className="my-4 w-full max-w-[230px] overflow-hidden border border-[#D8B36A]/60 bg-[#FFFDF8] p-1.5 shadow-sm">
+                        <div className="my-4 w-44 overflow-hidden border border-[#D8B36A]/65 bg-[#FFFDF8] p-2 shadow-sm sm:w-48">
                           <img
                             src={acc.qrImage}
                             alt={`Mã QR Vietcombank ${acc.ownerName} - ${acc.accountNumber}`}
                             loading="lazy"
                             decoding="async"
-                            className="h-auto w-full object-contain"
+                            className="aspect-square h-auto w-full object-contain"
                           />
                         </div>
 

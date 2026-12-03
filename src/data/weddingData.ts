@@ -303,7 +303,7 @@ export const WEDDING_DATA = {
         bankName: 'Vietcombank',
         accountNumber: '1049568200',
         branch: 'VietQR · Napas 247',
-        qrImage: '/images/vietqr-giang-a-thanh.jpg',
+        qrImage: '/images/vietqr-giang-a-thanh.png',
         note: 'Mừng cưới Giàng Thành & Hầu Phua',
       },
     ] as Array<GiftAccount & { qrImage: string }>,

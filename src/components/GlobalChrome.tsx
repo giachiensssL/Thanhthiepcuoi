@@ -327,11 +327,11 @@ export const GlobalChrome: React.FC<GlobalChromeProps> = ({
                   <p className="text-xs text-[#6F5140]">
                     {acc.bankName} · {acc.branch}
                   </p>
-                  <div className="my-4 w-full max-w-[220px] overflow-hidden border border-[#D8B36A]/65 bg-[#FFFDF8] p-1.5 shadow-sm">
+                  <div className="my-4 w-44 overflow-hidden border border-[#D8B36A]/65 bg-[#FFFDF8] p-2 shadow-sm sm:w-48">
                     <img
                       src={acc.qrImage}
                       alt={`Mã QR Vietcombank ${acc.ownerName} - ${acc.accountNumber}`}
-                      className="h-auto w-full object-contain"
+                      className="aspect-square h-auto w-full object-contain"
                     />
                   </div>
                   <p className="font-sans text-base font-semibold tracking-wider text-[#493023]">
