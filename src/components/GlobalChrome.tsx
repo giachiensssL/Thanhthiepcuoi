@@ -116,6 +116,32 @@ export const GlobalChrome: React.FC<GlobalChromeProps> = ({
     return () => window.clearInterval(tick);
   }, []);
 
+  // Continuous automatic upward floating pink hearts stream (no click required)
+  useEffect(() => {
+    if (!envelopeOpened) return;
+
+    const spawnAmbientHearts = (count: number) => {
+      const batch: FloatingHeart[] = Array.from({ length: count }, (_, idx) => ({
+        id: Date.now() + idx + Math.random(),
+        offsetX: (Math.random() - 0.5) * 48,
+        scale: 0.65 + Math.random() * 0.55,
+        duration: 1.9 + Math.random() * 0.9,
+      }));
+      setFloatingHearts((prev) => [...prev.slice(-18), ...batch]);
+      window.setTimeout(() => {
+        const ids = new Set(batch.map((b) => b.id));
+        setFloatingHearts((prev) => prev.filter((h) => !ids.has(h.id)));
+      }, 2900);
+    };
+
+    spawnAmbientHearts(2);
+    const timer = window.setInterval(() => {
+      spawnAmbientHearts(1);
+    }, 650);
+
+    return () => window.clearInterval(timer);
+  }, [envelopeOpened]);
+
   const activeChapterObj = CHAPTERS.find((c) => c.id === activeChapter) ?? CHAPTERS[1];
 
   // Pick up to 3 visible livestream items (newest first, gently cycling if > 3)
