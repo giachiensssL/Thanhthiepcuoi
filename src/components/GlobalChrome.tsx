@@ -222,9 +222,9 @@ export const GlobalChrome: React.FC<GlobalChromeProps> = ({
 
   return (
     <>
-      {/* 1. Gold Scroll Progress Thread */}
+      {/* 1. Gold Scroll Progress Thread (aligned cleanly to 430px mobile card width) */}
       {envelopeOpened && (
-        <div className="pointer-events-none fixed top-0 right-0 left-0 z-50 h-[2.5px] bg-[#D8B36A]/15">
+        <div className="pointer-events-none fixed top-0 left-1/2 z-50 h-[2.5px] w-full max-w-[430px] -translate-x-1/2 bg-[#D8B36A]/15">
           <div
             className="h-full bg-gradient-to-r from-[#B08B42] via-[#D8B36A] to-[#8F1728] transition-[width] duration-150 ease-out"
             style={{ width: `${Math.min(100, Math.max(2, scrollProgress * 100))}%` }}
@@ -232,219 +232,179 @@ export const GlobalChrome: React.FC<GlobalChromeProps> = ({
         </div>
       )}
 
-      {/* 2. Desktop Editorial Vertical Chapter Rail (xl+) */}
-      {envelopeOpened && (
-        <aside
-          aria-label="Mục lục các chương"
-          className="fixed top-1/2 right-6 z-40 hidden -translate-y-1/2 flex-col items-end gap-3 xl:flex"
-        >
-          {CHAPTERS.map((chap) => {
-            const isActive = activeChapter === chap.id;
-            return (
-              <button
-                key={chap.id}
-                type="button"
-                onClick={() =>
-                  chap.id === 'chapter-01' ? onReplayEnvelope() : onJumpChapter(chap.id)
-                }
-                className="group flex items-center gap-2.5 text-right transition-all focus:outline-none"
-              >
-                <span
-                  className={`rounded-full border border-[#D8B36A]/45 bg-[#FFFDF8]/90 px-2.5 py-0.5 font-sans text-[10px] uppercase tracking-[0.18em] shadow-xs backdrop-blur-xs transition-all ${
-                    isActive
-                      ? 'translate-x-0 font-semibold text-[#8F1728] opacity-100'
-                      : 'translate-x-1 text-[#493023]/80 opacity-0 group-hover:translate-x-0 group-hover:opacity-100'
-                  }`}
-                >
-                  {chap.code} · {chap.label}
-                </span>
-                <span
-                  className={`block rounded-full transition-all ${
-                    isActive
-                      ? 'h-2.5 w-2.5 border border-[#D8B36A] bg-[#8F1728] shadow-[0_0_0_3px_rgba(216,179,106,0.28)]'
-                      : 'h-1.5 w-1.5 bg-[#D8B36A]/60 group-hover:bg-[#8F1728]'
-                  }`}
-                />
-              </button>
-            );
-          })}
-        </aside>
-      )}
-
-      {/* 2B. Left-Side Livestream Real-Time Wishes Overlay (trôi bên trái như livestream) */}
-      {envelopeOpened && visibleStreamWishes.length > 0 && (
-        <div
-          aria-live="polite"
-          className="pointer-events-none fixed bottom-18 left-2.5 z-30 flex w-[182px] flex-col gap-1.5 sm:bottom-20 sm:left-5 sm:w-[270px]"
-          style={{
-            maskImage: 'linear-gradient(to bottom, transparent 0%, black 22%, black 100%)',
-            WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, black 22%, black 100%)',
-          }}
-        >
-          <AnimatePresence initial={false}>
-            {visibleStreamWishes.map((w, idx) => {
-              const { relative } = formatRelativeTime(w.createdAt, nowMs);
-              const hideOldestOnMobile =
-                visibleStreamWishes.length >= 3 && idx === 0 ? 'hidden sm:block' : '';
-              return (
-                <motion.div
-                  key={`${w.id}-${streamOffset}`}
-                  initial={{ opacity: 0, y: 18, scale: 0.96 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: -16 }}
-                  transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                  className={`${hideOldestOnMobile} rounded-xl border border-[#D8B36A]/45 bg-[#FFFDF8]/84 px-2.5 py-1.5 shadow-[0_6px_18px_rgba(73,48,35,0.12)] backdrop-blur-sm`}
-                >
-                  <div className="flex items-baseline justify-between gap-2">
-                    <span className="truncate font-serif text-[11px] font-semibold text-[#8F1728]">
-                      {w.name}
-                    </span>
-                    <span className="shrink-0 text-[9px] text-[#6F5140]">{relative}</span>
-                  </div>
-                  <p className="mt-0.5 line-clamp-2 text-[11px] leading-snug text-[#493023]">
-                    {w.message}
-                  </p>
-                </motion.div>
-              );
-            })}
-          </AnimatePresence>
-        </div>
-      )}
-
-      {/* 3. Global Floating Control Bar + Quick Wish Bar + Pink Heart + Small Gift Box */}
-      <div className="pointer-events-none fixed right-0 bottom-3 left-0 z-40 flex flex-col items-center px-2.5 pb-[env(safe-area-inset-bottom)] sm:right-5 sm:bottom-5 sm:left-auto sm:items-end sm:px-0">
-        {/* Compact feedback toast after sending quick wish */}
-        <AnimatePresence>
-          {envelopeOpened && quickFeedback && (
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 8 }}
-              className="pointer-events-auto mb-2 w-full max-w-[360px] rounded-full border border-[#D8B36A]/70 bg-[#FFFDF8]/96 px-4 py-2 text-center shadow-[0_14px_34px_rgba(73,48,35,0.2)] backdrop-blur-md"
-            >
-              <p className="text-xs font-medium text-[#8F1728]">{quickFeedback}</p>
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        {/* Main Floating Dock */}
-        <div className="pointer-events-auto relative flex w-full max-w-[420px] items-center gap-1 rounded-full border border-[#D8B36A]/65 bg-[#FFFDF8]/95 p-1 shadow-[0_12px_32px_rgba(73,48,35,0.18)] backdrop-blur-md sm:w-auto sm:min-w-[410px] sm:gap-1.5 sm:p-1.5">
-          {/* Music Toggle */}
-          <button
-            type="button"
-            onClick={onTogglePlay}
-            aria-label={isPlaying ? 'Tạm dừng nhạc nền' : 'Mở nhạc nền'}
-            title={isPlaying ? 'Tạm dừng nhạc nền' : 'Mở nhạc nền'}
-            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors ${
-              isPlaying
-                ? 'bg-[#8F1728] text-[#FFFDF8]'
-                : 'bg-[#F5EBD8] text-[#8F1728] hover:bg-[#EADBC0]'
-            }`}
+      {/* 2B & 3. Unified 430px Bottom Overlay Container (keeps livestream wishes + dock anchored identically inside card on laptop & mobile) */}
+      <div className="pointer-events-none fixed inset-x-0 bottom-0 z-40 mx-auto w-full max-w-[430px]">
+        {/* Left-Side Livestream Real-Time Wishes Overlay (trôi bên trái như livestream) */}
+        {envelopeOpened && visibleStreamWishes.length > 0 && (
+          <div
+            aria-live="polite"
+            className="pointer-events-none absolute bottom-18 left-2.5 flex w-[182px] flex-col gap-1.5"
+            style={{
+              maskImage: 'linear-gradient(to bottom, transparent 0%, black 22%, black 100%)',
+              WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, black 22%, black 100%)',
+            }}
           >
-            {isPlaying ? <Pause className="h-3.5 w-3.5" /> : <Music className="h-3.5 w-3.5" />}
-          </button>
+            <AnimatePresence initial={false}>
+              {visibleStreamWishes.map((w, idx) => {
+                const { relative } = formatRelativeTime(w.createdAt, nowMs);
+                const hideOldest = visibleStreamWishes.length >= 3 && idx === 0 ? 'hidden' : '';
+                return (
+                  <motion.div
+                    key={`${w.id}-${streamOffset}`}
+                    initial={{ opacity: 0, y: 18, scale: 0.96 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: -16 }}
+                    transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                    className={`${hideOldest} rounded-xl border border-[#D8B36A]/45 bg-[#FFFDF8]/84 px-2.5 py-1.5 shadow-[0_6px_18px_rgba(73,48,35,0.12)] backdrop-blur-sm`}
+                  >
+                    <div className="flex items-baseline justify-between gap-2">
+                      <span className="truncate font-serif text-[11px] font-semibold text-[#8F1728]">
+                        {w.name}
+                      </span>
+                      <span className="shrink-0 text-[9px] text-[#6F5140]">{relative}</span>
+                    </div>
+                    <p className="mt-0.5 line-clamp-2 text-[11px] leading-snug text-[#493023]">
+                      {w.message}
+                    </p>
+                  </motion.div>
+                );
+              })}
+            </AnimatePresence>
+          </div>
+        )}
 
-          {/* Quick Wish / Messaging Input Bar (16px font on mobile prevents iOS/Zalo auto-zoom) */}
-          {envelopeOpened ? (
-            <form
-              onSubmit={handleQuickWishSubmit}
-              className="flex min-w-0 flex-1 items-center gap-1 rounded-full border border-[#D8B36A]/45 bg-[#F5EBD8]/60 py-1 pr-1 pl-3"
-            >
-              <input
-                type="text"
-                value={quickMessage}
-                onChange={(e) => setQuickMessage(e.target.value)}
-                placeholder="Gửi lời chúc..."
-                aria-label="Nhập lời chúc nhanh"
-                className="min-w-0 flex-1 bg-transparent text-[16px] leading-tight text-[#493023] placeholder:text-[#6F5140]/65 focus:outline-none sm:text-xs"
-              />
-              <button
-                type="submit"
-                disabled={sendingQuick}
-                aria-label="Gửi lời chúc"
-                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#8F1728] text-[#FFFDF8] transition-colors hover:bg-[#680E1B] disabled:opacity-50"
+        {/* Global Floating Control Bar + Quick Wish Bar + Pink Heart + Small Gift Box */}
+        <div className="flex flex-col items-center px-2.5 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
+          {/* Compact feedback toast after sending quick wish */}
+          <AnimatePresence>
+            {envelopeOpened && quickFeedback && (
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 8 }}
+                className="pointer-events-auto mb-2 w-full max-w-[360px] rounded-full border border-[#D8B36A]/70 bg-[#FFFDF8]/96 px-4 py-2 text-center shadow-[0_14px_34px_rgba(73,48,35,0.2)] backdrop-blur-md"
               >
-                <Send className="h-3 w-3" />
-              </button>
-            </form>
-          ) : (
-            <span className="px-2 text-[11px] font-medium text-[#493023]">
-              {isPlaying ? 'Đang phát nhạc nền' : 'Mở nhạc nền'}
-            </span>
-          )}
+                <p className="text-xs font-medium text-[#8F1728]">{quickFeedback}</p>
+              </motion.div>
+            )}
+          </AnimatePresence>
 
-          {/* Small Red & Gold Gift Box Button */}
-          {envelopeOpened && (
+          {/* Main Floating Dock */}
+          <div className="pointer-events-auto relative flex w-full max-w-[410px] items-center gap-1 rounded-full border border-[#D8B36A]/65 bg-[#FFFDF8]/95 p-1 shadow-[0_12px_32px_rgba(73,48,35,0.18)] backdrop-blur-md">
+            {/* Music Toggle */}
             <button
               type="button"
-              onClick={() => setGiftOpen(true)}
-              aria-label="Mở hộp quà mừng cưới"
-              title="Hộp quà mừng cưới"
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#D8B36A] bg-[#8F1728] text-[#ECD5A4] shadow-xs transition-transform hover:scale-105 active:scale-95"
+              onClick={onTogglePlay}
+              aria-label={isPlaying ? 'Tạm dừng nhạc nền' : 'Mở nhạc nền'}
+              title={isPlaying ? 'Tạm dừng nhạc nền' : 'Mở nhạc nền'}
+              className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors ${
+                isPlaying
+                  ? 'bg-[#8F1728] text-[#FFFDF8]'
+                  : 'bg-[#F5EBD8] text-[#8F1728] hover:bg-[#EADBC0]'
+              }`}
             >
-              <Gift className="h-4 w-4" />
+              {isPlaying ? <Pause className="h-3.5 w-3.5" /> : <Music className="h-3.5 w-3.5" />}
             </button>
-          )}
 
-          {/* Pink Heart Livestream Reaction Button right beside the Gift Box */}
-          {envelopeOpened && (
-            <div className="relative shrink-0">
-              {/* Floating livestream pink hearts burst */}
-              <div className="pointer-events-none absolute bottom-10 left-1/2 -translate-x-1/2">
-                {floatingHearts.map((h) => (
-                  <motion.div
-                    key={h.id}
-                    initial={{ opacity: 0.95, y: 0, x: 0, scale: 0.5 }}
-                    animate={{
-                      opacity: 0,
-                      y: -150,
-                      x: h.offsetX,
-                      scale: h.scale,
-                    }}
-                    transition={{ duration: h.duration, ease: 'easeOut' }}
-                    className="absolute bottom-0 left-0 -translate-x-1/2"
-                  >
-                    <Heart className="h-5 w-5 fill-[#E85D75] text-[#E85D75] drop-shadow" />
-                  </motion.div>
-                ))}
-              </div>
+            {/* Quick Wish / Messaging Input Bar (16px font prevents mobile iOS/Zalo auto-zoom) */}
+            {envelopeOpened ? (
+              <form
+                onSubmit={handleQuickWishSubmit}
+                className="flex min-w-0 flex-1 items-center gap-1 rounded-full border border-[#D8B36A]/45 bg-[#F5EBD8]/60 py-1 pr-1 pl-3"
+              >
+                <input
+                  type="text"
+                  value={quickMessage}
+                  onChange={(e) => setQuickMessage(e.target.value)}
+                  placeholder="Gửi lời chúc..."
+                  aria-label="Nhập lời chúc nhanh"
+                  className="min-w-0 flex-1 bg-transparent text-[16px] leading-tight text-[#493023] placeholder:text-[#6F5140]/65 focus:outline-none"
+                />
+                <button
+                  type="submit"
+                  disabled={sendingQuick}
+                  aria-label="Gửi lời chúc"
+                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#8F1728] text-[#FFFDF8] transition-colors hover:bg-[#680E1B] disabled:opacity-50"
+                >
+                  <Send className="h-3 w-3" />
+                </button>
+              </form>
+            ) : (
+              <span className="px-2 text-[11px] font-medium text-[#493023]">
+                {isPlaying ? 'Đang phát nhạc nền' : 'Mở nhạc nền'}
+              </span>
+            )}
 
+            {/* Small Red & Gold Gift Box Button */}
+            {envelopeOpened && (
               <button
                 type="button"
-                onClick={handleSendPinkHeart}
-                aria-label="Thả tim chúc phúc"
-                title={`Thả tim chúc phúc (${heartCount})`}
-                className="relative flex h-9 w-9 items-center justify-center rounded-full border border-[#E9A6A0] bg-gradient-to-br from-[#FBE3E7] to-[#F3B8C2] text-[#D8345F] shadow-xs transition-transform hover:scale-105 active:scale-90"
+                onClick={() => setGiftOpen(true)}
+                aria-label="Mở hộp quà mừng cưới"
+                title="Hộp quà mừng cưới"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#D8B36A] bg-[#8F1728] text-[#ECD5A4] shadow-xs transition-transform hover:scale-105 active:scale-95"
               >
-                <Heart className="h-4 w-4 fill-[#E84B70] text-[#E84B70]" />
-                {heartCount > 0 && (
-                  <span className="absolute -top-1.5 -right-1 rounded-full bg-[#D8345F] px-1 text-[9px] font-bold leading-tight text-[#FFFDF8] shadow-xs">
-                    {heartCount > 99 ? '99+' : heartCount}
-                  </span>
-                )}
+                <Gift className="h-4 w-4" />
               </button>
-            </div>
-          )}
+            )}
 
-          {/* Chapter Navigation Drawer Button */}
-          {envelopeOpened && (
-            <button
-              type="button"
-              onClick={() => setNavOpen(true)}
-              aria-label={`Mục lục: ${activeChapterObj.label}`}
-              title={`Chương hiện tại: ${activeChapterObj.label}`}
-              className="flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-[#D8B36A]/50 bg-[#FFFDF8] px-2.5 text-[11px] font-medium text-[#493023] transition-colors hover:border-[#8F1728] hover:text-[#8F1728]"
-            >
-              <Compass className="h-3.5 w-3.5 shrink-0 text-[#8F1728]" />
-              <span className="hidden max-w-[84px] truncate sm:inline">
-                {activeChapterObj.label}
-              </span>
-            </button>
-          )}
+            {/* Pink Heart Livestream Reaction Button right beside the Gift Box */}
+            {envelopeOpened && (
+              <div className="relative shrink-0">
+                {/* Floating livestream pink hearts burst */}
+                <div className="pointer-events-none absolute bottom-10 left-1/2 -translate-x-1/2">
+                  {floatingHearts.map((h) => (
+                    <motion.div
+                      key={h.id}
+                      initial={{ opacity: 0.95, y: 0, x: 0, scale: 0.5 }}
+                      animate={{
+                        opacity: 0,
+                        y: -150,
+                        x: h.offsetX,
+                        scale: h.scale,
+                      }}
+                      transition={{ duration: h.duration, ease: 'easeOut' }}
+                      className="absolute bottom-0 left-0 -translate-x-1/2"
+                    >
+                      <Heart className="h-5 w-5 fill-[#E85D75] text-[#E85D75] drop-shadow" />
+                    </motion.div>
+                  ))}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={handleSendPinkHeart}
+                  aria-label="Thả tim chúc phúc"
+                  title={`Thả tim chúc phúc (${heartCount})`}
+                  className="relative flex h-9 w-9 items-center justify-center rounded-full border border-[#E9A6A0] bg-gradient-to-br from-[#FBE3E7] to-[#F3B8C2] text-[#D8345F] shadow-xs transition-transform hover:scale-105 active:scale-90"
+                >
+                  <Heart className="h-4 w-4 fill-[#E84B70] text-[#E84B70]" />
+                  {heartCount > 0 && (
+                    <span className="absolute -top-1.5 -right-1 rounded-full bg-[#D8345F] px-1 text-[9px] font-bold leading-tight text-[#FFFDF8] shadow-xs">
+                      {heartCount > 99 ? '99+' : heartCount}
+                    </span>
+                  )}
+                </button>
+              </div>
+            )}
+
+            {/* Chapter Navigation Drawer Button */}
+            {envelopeOpened && (
+              <button
+                type="button"
+                onClick={() => setNavOpen(true)}
+                aria-label={`Mục lục: ${activeChapterObj.label}`}
+                title={`Chương hiện tại: ${activeChapterObj.label}`}
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#D8B36A]/50 bg-[#FFFDF8] text-[#493023] transition-colors hover:border-[#8F1728] hover:text-[#8F1728]"
+              >
+                <Compass className="h-3.5 w-3.5 shrink-0 text-[#8F1728]" />
+              </button>
+            )}
+          </div>
         </div>
       </div>
 
-      {/* 4. Quick Gift QR Modal */}
+      {/* 4. Quick Gift QR Modal (constrained inside 430px card bounds) */}
       <AnimatePresence>
         {giftOpen && (
           <motion.div
@@ -452,7 +412,7 @@ export const GlobalChrome: React.FC<GlobalChromeProps> = ({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             style={{ transform: 'translate3d(0, 0, 0)' }}
-            className="fixed inset-0 z-[95] flex items-center justify-center bg-[#493023]/65 p-4 backdrop-blur-xs"
+            className="fixed inset-y-0 left-1/2 z-[95] flex w-full max-w-[430px] -translate-x-1/2 items-center justify-center bg-[#493023]/65 p-4 backdrop-blur-xs"
             onClick={() => setGiftOpen(false)}
           >
             <motion.div
@@ -516,14 +476,14 @@ export const GlobalChrome: React.FC<GlobalChromeProps> = ({
         )}
       </AnimatePresence>
 
-      {/* 5. Mobile & Tablet One-Handed Chapter Navigation Drawer */}
+      {/* 5. One-Handed Chapter Navigation Drawer (constrained inside 430px card bounds) */}
       <AnimatePresence>
         {navOpen && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-end justify-center bg-[#493023]/55 p-3 backdrop-blur-xs sm:items-center"
+            className="fixed inset-y-0 left-1/2 z-50 flex w-full max-w-[430px] -translate-x-1/2 items-end justify-center bg-[#493023]/55 p-3 backdrop-blur-xs"
             onClick={() => setNavOpen(false)}
           >
             <motion.div
@@ -532,7 +492,7 @@ export const GlobalChrome: React.FC<GlobalChromeProps> = ({
               exit={{ y: 30, opacity: 0 }}
               transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="ivory-silk-texture w-full max-w-md rounded-t-2xl border border-[#D8B36A]/65 p-6 shadow-2xl sm:rounded-2xl"
+              className="ivory-silk-texture w-full max-w-md rounded-t-2xl border border-[#D8B36A]/65 p-6 shadow-2xl"
             >
               <div className="flex items-center justify-between border-b border-[#D8B36A]/35 pb-3">
                 <div>

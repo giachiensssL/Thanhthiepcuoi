@@ -153,7 +153,7 @@ export const WEDDING_DATA = {
       chapterNote: '01 · Hẹn ước',
       objectPosition: '56% 52%',
       layout: 'wide',
-      aspectClass: 'aspect-square sm:aspect-[5/4]',
+      aspectClass: 'aspect-square',
     },
     {
       id: 'photo-2',
@@ -193,7 +193,7 @@ export const WEDDING_DATA = {
       chapterNote: '05 · Trọn vẹn',
       objectPosition: '50% 16%',
       layout: 'cinematic',
-      aspectClass: 'aspect-[16/10] sm:aspect-[16/9]',
+      aspectClass: 'aspect-[16/10]',
     },
   ] as AlbumPhoto[],
   albumQuotes: [

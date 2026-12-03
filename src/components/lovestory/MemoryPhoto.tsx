@@ -22,12 +22,12 @@ export const MemoryPhoto: React.FC<MemoryPhotoProps> = ({
       type="button"
       onClick={onOpen}
       aria-label={`Xem ảnh kỷ niệm: ${caption}`}
-      className="group relative block w-full cursor-pointer border border-[#D8C7B3] bg-[#F7F3EA] p-1 text-left shadow-[0_10px_24px_rgba(117,96,82,0.13)] transition-all duration-500 hover:-translate-y-0.5 hover:shadow-[0_16px_36px_rgba(117,96,82,0.2)] focus:outline-none focus:ring-1 focus:ring-[#C5A779] sm:p-2"
+      className="group relative block w-full cursor-pointer border border-[#D8C7B3] bg-[#F7F3EA] p-1 text-left shadow-[0_10px_24px_rgba(117,96,82,0.13)] transition-all duration-500 hover:-translate-y-0.5 hover:shadow-[0_16px_36px_rgba(117,96,82,0.2)] focus:outline-none focus:ring-1 focus:ring-[#C5A779]"
     >
       {/* Subtle deckled-paper corner tape detail */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -top-1.5 left-1/2 h-2.5 w-8 -translate-x-1/2 -rotate-1 bg-[#E9DFD0]/90 opacity-85 shadow-xs sm:-top-2 sm:h-3.5 sm:w-12"
+        className="pointer-events-none absolute -top-1.5 left-1/2 h-2.5 w-8 -translate-x-1/2 -rotate-1 bg-[#E9DFD0]/90 opacity-85 shadow-xs"
       />
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#E9DFD0]">
         <img

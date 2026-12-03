@@ -104,7 +104,7 @@ export const Chapter03Memories: React.FC = () => {
         type="button"
         onClick={() => setLightboxIndex(index)}
         aria-label={`Phóng to ảnh: ${photo.caption}`}
-        className={`relative block w-full overflow-hidden border border-[#D8B36A]/50 bg-[#EADBC0] p-1.5 text-left shadow-[0_14px_34px_rgba(73,48,35,0.1)] focus:outline-none focus:ring-1 focus:ring-[#8F1728] sm:p-2 ${photo.aspectClass}`}
+        className={`relative block w-full overflow-hidden border border-[#D8B36A]/50 bg-[#EADBC0] p-1.5 text-left shadow-[0_14px_34px_rgba(73,48,35,0.1)] focus:outline-none focus:ring-1 focus:ring-[#8F1728] ${photo.aspectClass}`}
       >
         <div className="relative h-full w-full overflow-hidden">
           <img
@@ -125,11 +125,11 @@ export const Chapter03Memories: React.FC = () => {
           </span>
         </div>
       </button>
-      <figcaption className="mt-2 flex flex-col gap-0.5 border-b border-[#D8B36A]/30 pb-1.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4 sm:pb-2">
-        <span className="font-serif text-[11px] italic leading-snug text-[#493023] sm:text-sm">
+      <figcaption className="mt-2 flex flex-col gap-0.5 border-b border-[#D8B36A]/30 pb-1.5">
+        <span className="font-serif text-[11px] italic leading-snug text-[#493023]">
           {photo.caption}
         </span>
-        <span className="shrink-0 font-display text-[10px] tracking-[0.16em] text-[#8F1728] uppercase sm:text-[11px]">
+        <span className="shrink-0 font-display text-[10px] tracking-[0.16em] text-[#8F1728] uppercase">
           {photo.chapterNote}
         </span>
       </figcaption>
@@ -141,59 +141,59 @@ export const Chapter03Memories: React.FC = () => {
       id="chapter-03"
       ref={sectionRef}
       aria-label="Chương 03: Album Kỷ Niệm"
-      className="paper-grain relative overflow-hidden bg-[#FFFDF8] px-4 py-12 sm:px-8 sm:py-16"
+      className="paper-grain relative overflow-hidden bg-[#FFFDF8] px-4 py-12"
     >
-      <div className="mx-auto max-w-[740px]">
+      <div className="mx-auto">
         {/* Chapter Header */}
         <header className="mx-auto max-w-xl text-center">
-          <p className="font-display text-[11px] tracking-[0.32em] text-[#8F1728] uppercase sm:text-xs">
+          <p className="font-display text-[11px] tracking-[0.32em] text-[#8F1728] uppercase">
             CHAPTER III · OUR WEDDING ALBUM
           </p>
-          <h2 className="mt-2 font-display text-3xl font-semibold tracking-[0.04em] text-[#493023] sm:text-5xl">
+          <h2 className="mt-2 font-display text-3xl font-semibold tracking-[0.04em] text-[#493023]">
             Wedding Memories
           </h2>
-          <p className="mt-2.5 text-xs leading-relaxed text-[#6F5140] sm:text-sm">
+          <p className="mt-2.5 text-xs leading-relaxed text-[#6F5140]">
             Chạm vào từng bức ảnh để xem toàn màn hình, vuốt trái/phải hoặc phóng to bằng hai ngón tay.
           </p>
-          <FloralDivider className="mx-auto mt-4 h-6 w-44 sm:mt-5 sm:w-48" color="#D8B36A" accent="#E9A6A0" />
+          <FloralDivider className="mx-auto mt-4 h-6 w-44" color="#D8B36A" accent="#E9A6A0" />
         </header>
 
         {/* 1. Một ảnh lớn toàn chiều rộng */}
-        <div className="mt-8 sm:mt-10">{renderEditorialPhoto(widePhoto, 0)}</div>
+        <div className="mt-8">{renderEditorialPhoto(widePhoto, 0)}</div>
 
         {/* Trích dẫn xen kẽ 1 */}
-        <blockquote className="mx-auto my-8 max-w-xl border-y border-[#D8B36A]/45 py-5 text-center font-serif text-sm italic leading-relaxed text-[#493023] sm:my-10 sm:py-6 sm:text-lg">
+        <blockquote className="mx-auto my-8 max-w-xl border-y border-[#D8B36A]/45 py-5 text-center font-serif text-sm italic leading-relaxed text-[#493023]">
           {WEDDING_DATA.albumQuotes[0]}
         </blockquote>
 
-        {/* 2. Hai ảnh nhỏ đặt lệch nhau (giữ nguyên bố cục lệch nhau trên cả mobile & desktop) */}
-        <div className="grid grid-cols-12 items-start gap-3 sm:gap-8">
+        {/* 2. Hai ảnh nhỏ đặt lệch nhau */}
+        <div className="grid grid-cols-12 items-start gap-3">
           <div className="col-span-6">
             {renderEditorialPhoto(offsetA, 1)}
           </div>
-          <div className="col-span-6 mt-8 sm:mt-14">
+          <div className="col-span-6 mt-8">
             {renderEditorialPhoto(offsetB, 2)}
           </div>
         </div>
 
         {/* Trích dẫn xen kẽ 2 */}
-        <blockquote className="mx-auto my-8 max-w-xl border-y border-[#D8B36A]/45 py-5 text-center font-serif text-sm italic leading-relaxed text-[#493023] sm:my-10 sm:py-6 sm:text-lg">
+        <blockquote className="mx-auto my-8 max-w-xl border-y border-[#D8B36A]/45 py-5 text-center font-serif text-sm italic leading-relaxed text-[#493023]">
           {WEDDING_DATA.albumQuotes[1]}
         </blockquote>
 
         {/* 3. Một ảnh dọc chiếm chiều cao lớn + Thước phim ngắn */}
-        <div className="space-y-10 sm:space-y-14">
-          <div className="mx-auto w-full max-w-[300px] sm:max-w-[400px]">
+        <div className="space-y-10">
+          <div className="mx-auto w-full max-w-[300px]">
             {renderEditorialPhoto(tallPhoto, 3)}
           </div>
 
-          <div className="border border-[#D8B36A]/55 bg-[#F5EBD8]/70 p-4 sm:p-6">
+          <div className="border border-[#D8B36A]/55 bg-[#F5EBD8]/70 p-4">
             <div className="mb-3.5 flex flex-wrap items-center justify-between gap-3">
               <div>
                 <p className="font-display text-[11px] tracking-[0.24em] text-[#8F1728] uppercase">
                   {WEDDING_DATA.filmReel.title}
                 </p>
-                <p className="font-serif text-xs italic text-[#493023] sm:text-sm">
+                <p className="font-serif text-xs italic text-[#493023]">
                   {WEDDING_DATA.filmReel.subtitle}
                 </p>
               </div>
@@ -201,7 +201,7 @@ export const Chapter03Memories: React.FC = () => {
                 type="button"
                 onClick={() => setFilmPlaying((p) => !p)}
                 aria-label={filmPlaying ? 'Tạm dừng thước phim cưới' : 'Phát thước phim cưới'}
-                className="inline-flex items-center gap-2 border border-[#8F1728] bg-[#8F1728] px-3.5 py-2 text-[11px] font-medium tracking-[0.16em] text-[#FFFDF8] uppercase transition-colors hover:bg-[#680E1B] sm:px-4 sm:text-xs"
+                className="inline-flex items-center gap-2 border border-[#8F1728] bg-[#8F1728] px-3.5 py-2 text-[11px] font-medium tracking-[0.16em] text-[#FFFDF8] uppercase transition-colors hover:bg-[#680E1B]"
               >
                 {filmPlaying ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
                 <span>{filmPlaying ? 'Tạm dừng' : 'Phát phim'}</span>
@@ -222,10 +222,10 @@ export const Chapter03Memories: React.FC = () => {
                 />
               </AnimatePresence>
 
-              <div className="pointer-events-none absolute inset-x-0 top-0 h-4 bg-[#493023]/90 sm:h-6" />
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-4 bg-[#493023]/90 sm:h-6" />
-              <div className="pointer-events-none absolute inset-0 flex items-end justify-center bg-gradient-to-t from-[#493023]/75 via-transparent to-transparent pb-5 sm:pb-8">
-                <p className="px-4 text-center font-serif text-xs italic text-[#FFFDF8] drop-shadow sm:text-sm">
+              <div className="pointer-events-none absolute inset-x-0 top-0 h-4 bg-[#493023]/90" />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-4 bg-[#493023]/90" />
+              <div className="pointer-events-none absolute inset-0 flex items-end justify-center bg-gradient-to-t from-[#493023]/75 via-transparent to-transparent pb-5">
+                <p className="px-4 text-center font-serif text-xs italic text-[#FFFDF8] drop-shadow">
                   {activeScene.verse}
                 </p>
               </div>
@@ -235,7 +235,7 @@ export const Chapter03Memories: React.FC = () => {
                   type="button"
                   onClick={() => setFilmPlaying(true)}
                   aria-label="Phát thước phim cưới"
-                  className="absolute top-[38%] left-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[#D8B36A] bg-[#8F1728]/88 text-[#FFFDF8] shadow-xl backdrop-blur-xs transition-transform hover:scale-105 sm:top-1/2 sm:h-14 sm:w-14"
+                  className="absolute top-[38%] left-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[#D8B36A] bg-[#8F1728]/88 text-[#FFFDF8] shadow-xl backdrop-blur-xs transition-transform hover:scale-105"
                 >
                   <Play className="ml-0.5 h-5 w-5" />
                 </button>
@@ -257,7 +257,7 @@ export const Chapter03Memories: React.FC = () => {
         </div>
 
         {/* 4. Một ảnh ngang làm điểm nhấn */}
-        <div className="mt-12 sm:mt-16">
+        <div className="mt-12">
           {renderEditorialPhoto(horizontalAccent, 4, 'w-full', lastFrameRef)}
         </div>
       </div>

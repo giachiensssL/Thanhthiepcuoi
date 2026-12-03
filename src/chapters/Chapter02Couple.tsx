@@ -69,7 +69,7 @@ export const Chapter02Couple: React.FC<Chapter02CoupleProps> = ({
       id="chapter-02"
       ref={sectionRef}
       aria-label="Chương 02: Giới thiệu cô dâu chú rể"
-      className="ivory-silk-texture paper-grain relative overflow-hidden px-5 pt-12 pb-10 sm:px-8 sm:pt-16 sm:pb-14"
+      className="ivory-silk-texture paper-grain relative overflow-hidden px-5 pt-12 pb-10"
     >
       {/* Gentle drifting peach petals */}
       <FloatingPetals count={7} tone="light" />
@@ -79,23 +79,23 @@ export const Chapter02Couple: React.FC<Chapter02CoupleProps> = ({
         src="/images/hoavan3.webp"
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute top-2 left-1 z-0 w-36 select-none opacity-90 mix-blend-multiply sm:top-4 sm:left-4 sm:w-56 md:w-64 lg:left-10 lg:w-72"
+        className="pointer-events-none absolute top-2 left-1 z-0 w-36 select-none opacity-90 mix-blend-multiply"
       />
       <img
         src="/images/hoavan3.webp"
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute top-2 right-1 z-0 w-36 -scale-x-100 select-none opacity-90 mix-blend-multiply sm:top-4 sm:right-4 sm:w-56 md:w-64 lg:right-10 lg:w-72"
+        className="pointer-events-none absolute top-2 right-1 z-0 w-36 -scale-x-100 select-none opacity-90 mix-blend-multiply"
       />
 
-      <div className="relative z-10 mx-auto flex max-w-[740px] flex-col items-center text-center">
+      <div className="relative z-10 mx-auto flex flex-col items-center text-center">
         {/* Top: Arch-framed Fine Art Hero Portrait */}
         <div className="relative flex w-full items-center justify-center">
-          <div className="relative z-10 w-full max-w-[300px] sm:max-w-[380px] md:max-w-[420px]">
+          <div className="relative z-10 w-full max-w-[300px]">
             <div className="relative mx-auto">
               {/* Outer antique gold hairline arch */}
               <div
-                className="pointer-events-none absolute -inset-2.5 rounded-t-full border border-[#D8B36A]/55 sm:-inset-3"
+                className="pointer-events-none absolute -inset-2.5 rounded-t-full border border-[#D8B36A]/55"
                 aria-hidden="true"
               />
               <div
@@ -118,27 +118,27 @@ export const Chapter02Couple: React.FC<Chapter02CoupleProps> = ({
         </div>
 
         {/* Bottom: Fine Art Editorial Couple Typography */}
-        <div className="mt-9 w-full text-center sm:mt-11">
-          <p className="font-display text-[11px] font-medium tracking-[0.32em] text-[#8F1728] uppercase sm:text-sm">
+        <div className="mt-9 w-full text-center">
+          <p className="font-display text-[11px] font-medium tracking-[0.32em] text-[#8F1728] uppercase">
             WE ARE GETTING MARRIED
           </p>
 
-          <p className="mt-1.5 font-sans text-[10px] tracking-[0.2em] text-[#6F5140] uppercase sm:text-[11px]">
+          <p className="mt-1.5 font-sans text-[10px] tracking-[0.2em] text-[#6F5140] uppercase">
             {WEDDING_DATA.brand.concept}
           </p>
 
-          <div className="mx-auto mt-6 max-w-md space-y-1 sm:mt-8">
+          <div className="mx-auto mt-6 max-w-md space-y-1">
             <h2
               ref={brideRef}
-              className="font-script text-5xl leading-[1.18] text-[#9E2E3C] sm:text-6xl md:text-7xl"
+              className="font-script text-5xl leading-[1.18] text-[#9E2E3C]"
             >
               {WEDDING_DATA.couple.groom.shortName}
             </h2>
 
-            <div className="py-0.5 sm:py-1">
+            <div className="py-0.5">
               <span
                 ref={ampRef}
-                className="inline-block font-display text-3xl font-bold italic text-[#9E2E3C] sm:text-5xl"
+                className="inline-block font-display text-3xl font-bold italic text-[#9E2E3C]"
               >
                 &amp;
               </span>
@@ -146,29 +146,29 @@ export const Chapter02Couple: React.FC<Chapter02CoupleProps> = ({
 
             <h2
               ref={groomRef}
-              className="font-script text-5xl leading-[1.18] text-[#9E2E3C] sm:text-6xl md:text-7xl"
+              className="font-script text-5xl leading-[1.18] text-[#9E2E3C]"
             >
               {WEDDING_DATA.couple.bride.shortName}
             </h2>
           </div>
 
-          <div ref={metaRef} className="mt-7 space-y-5 sm:mt-8">
+          <div ref={metaRef} className="mt-7 space-y-5">
             <FloralDivider
-              className="mx-auto h-6 w-48 sm:w-52"
+              className="mx-auto h-6 w-48"
               color="#D8B36A"
               accent="#E9A6A0"
             />
 
-            <blockquote className="mx-auto max-w-md font-serif text-sm italic leading-relaxed text-[#493023]/90 sm:text-lg">
+            <blockquote className="mx-auto max-w-md font-serif text-sm italic leading-relaxed text-[#493023]/90">
               “{WEDDING_DATA.couple.quote}”
             </blockquote>
 
-            <div className="inline-flex items-center gap-3 border-y border-[#D8B36A]/55 px-3 py-2.5 sm:gap-4 sm:px-4">
-              <span className="whitespace-nowrap font-display text-[11px] tracking-[0.22em] text-[#8F1728] uppercase sm:text-xs sm:tracking-[0.25em]">
+            <div className="inline-flex items-center gap-3 border-y border-[#D8B36A]/55 px-3 py-2.5">
+              <span className="whitespace-nowrap font-display text-[11px] tracking-[0.22em] text-[#8F1728] uppercase">
                 SAVE THE DATE
               </span>
               <span className="h-3 w-[1px] shrink-0 bg-[#D8B36A]" aria-hidden="true" />
-              <span className="whitespace-nowrap font-display text-base font-semibold tracking-[0.14em] text-[#493023] sm:text-lg sm:tracking-[0.16em]">
+              <span className="whitespace-nowrap font-display text-base font-semibold tracking-[0.14em] text-[#493023]">
                 {WEDDING_DATA.ceremony.displayDate}
               </span>
             </div>

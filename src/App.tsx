@@ -184,58 +184,60 @@ export function App() {
   }
 
   return (
-    <div className="relative min-h-dvh bg-[#F5EBD8] text-[#493023]">
-      {!loaded && <LoadingCurtain onComplete={() => setLoaded(true)} />}
+    <div className="min-h-dvh w-full bg-[#F6F5F1] sm:flex sm:justify-center">
+      <div className="relative min-h-dvh w-full max-w-[430px] overflow-x-clip bg-[#F5EBD8] text-[#493023] sm:shadow-[0_0_48px_rgba(73,48,35,0.12)]">
+        {!loaded && <LoadingCurtain onComplete={() => setLoaded(true)} />}
 
-      {/* PAGE 01 – OPENING ENVELOPE (CENTER-SPLIT DOORS) */}
-      {loaded && (
-        <Chapter01Envelope
-          guestName={guestName}
-          isOpen={envelopeOpened}
-          onStartOpen={handleStartEnvelopeOpen}
-          onOpenComplete={handleEnvelopeOpened}
-        />
-      )}
+        {/* PAGE 01 – OPENING ENVELOPE (CENTER-SPLIT DOORS) */}
+        {loaded && (
+          <Chapter01Envelope
+            guestName={guestName}
+            isOpen={envelopeOpened}
+            onStartOpen={handleStartEnvelopeOpen}
+            onOpenComplete={handleEnvelopeOpened}
+          />
+        )}
 
-      {/* CHAPTERS 02–06 – CONTINUOUS CINEMATIC EDITORIAL JOURNEY */}
-      <main
-        className={
-          envelopeOpened
-            ? 'block'
-            : envelopeSplitting
-              ? 'h-dvh overflow-hidden opacity-100'
-              : 'pointer-events-none h-dvh overflow-hidden opacity-0'
-        }
-        aria-hidden={!envelopeOpened}
-      >
-        <Chapter02Couple
-          envelopeOpened={envelopeOpened || envelopeSplitting}
-          onExploreMemories={() => handleJumpChapter('chapter-03')}
-        />
-        <Chapter03Memories />
-        <Chapter04LoveStory onContinueWeddingDay={() => handleJumpChapter('chapter-05')} />
-        <Chapter05WeddingDay
-          guestName={guestName}
-          guestNote={guestNote}
-          hideMapEmbed={chromeModalOpen}
-        />
-        <Chapter06WithLove key={guestName || 'default'} guestName={guestName} />
-      </main>
+        {/* CHAPTERS 02–06 – CONTINUOUS CINEMATIC EDITORIAL JOURNEY */}
+        <main
+          className={
+            envelopeOpened
+              ? 'block'
+              : envelopeSplitting
+                ? 'h-dvh overflow-hidden opacity-100'
+                : 'pointer-events-none h-dvh overflow-hidden opacity-0'
+          }
+          aria-hidden={!envelopeOpened}
+        >
+          <Chapter02Couple
+            envelopeOpened={envelopeOpened || envelopeSplitting}
+            onExploreMemories={() => handleJumpChapter('chapter-03')}
+          />
+          <Chapter03Memories />
+          <Chapter04LoveStory onContinueWeddingDay={() => handleJumpChapter('chapter-05')} />
+          <Chapter05WeddingDay
+            guestName={guestName}
+            guestNote={guestNote}
+            hideMapEmbed={chromeModalOpen}
+          />
+          <Chapter06WithLove key={guestName || 'default'} guestName={guestName} />
+        </main>
 
-      {/* MINIMALIST GLOBAL INTERACTIVE CONTROLS */}
-      {loaded && (
-        <GlobalChrome
-          envelopeOpened={envelopeOpened}
-          activeChapter={activeChapter}
-          scrollProgress={scrollProgress}
-          isPlaying={isPlaying}
-          guestName={guestName}
-          onTogglePlay={handleTogglePlay}
-          onJumpChapter={handleJumpChapter}
-          onReplayEnvelope={handleReplayEnvelope}
-          onModalChange={setChromeModalOpen}
-        />
-      )}
+        {/* MINIMALIST GLOBAL INTERACTIVE CONTROLS */}
+        {loaded && (
+          <GlobalChrome
+            envelopeOpened={envelopeOpened}
+            activeChapter={activeChapter}
+            scrollProgress={scrollProgress}
+            isPlaying={isPlaying}
+            guestName={guestName}
+            onTogglePlay={handleTogglePlay}
+            onJumpChapter={handleJumpChapter}
+            onReplayEnvelope={handleReplayEnvelope}
+            onModalChange={setChromeModalOpen}
+          />
+        )}
+      </div>
     </div>
   );
 }

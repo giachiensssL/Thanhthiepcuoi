@@ -192,26 +192,26 @@ export const Chapter04LoveStory: React.FC<Chapter04LoveStoryProps> = ({
       id="chapter-04"
       ref={sectionRef}
       aria-label="Chương 04: Câu chuyện tình yêu"
-      className="paper-grain relative overflow-hidden bg-gradient-to-b from-[#E9DFD0] via-[#F7F3EA] to-[#E9DFD0] px-3 py-10 sm:px-8 sm:py-16"
+      className="paper-grain relative overflow-hidden bg-gradient-to-b from-[#E9DFD0] via-[#F7F3EA] to-[#E9DFD0] px-3 py-10"
     >
-      {/* Surrounding Botanical Floral Arch Frame (consistent on both mobile & desktop) */}
-      <div className="relative mx-auto max-w-[1040px] pt-8 sm:pt-12 md:pt-16">
+      {/* Surrounding Botanical Floral Arch Frame */}
+      <div className="relative mx-auto pt-8">
         <div
           ref={archRef}
-          className="pointer-events-none absolute -top-1 right-0 left-0 z-0 flex justify-center sm:-top-6"
+          className="pointer-events-none absolute -top-1 right-0 left-0 z-0 flex justify-center"
         >
-          <BotanicalFloralArch className="h-auto w-full max-w-[1040px]" />
+          <BotanicalFloralArch className="h-auto w-full" />
         </div>
 
-        {/* Central Warm Ivory Scrapbook Poster (unified editorial column across mobile & desktop) */}
+        {/* Central Warm Ivory Scrapbook Poster */}
         <div
           ref={posterRef}
-          className="story-poster-timeline-scope paper-grain relative z-10 mx-auto max-w-[740px] border border-[#D8C7B3] bg-[#F7F3EA] px-3.5 pt-7 pb-8 shadow-[0_24px_64px_rgba(117,96,82,0.16)] sm:px-10 sm:pt-12 sm:pb-12"
+          className="story-poster-timeline-scope paper-grain relative z-10 mx-auto border border-[#D8C7B3] bg-[#F7F3EA] px-3.5 pt-7 pb-8 shadow-[0_24px_64px_rgba(117,96,82,0.16)]"
         >
           {/* Inner delicate champagne-gold hairline frame */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-2 border border-[#C5A779]/35 sm:inset-4"
+            className="pointer-events-none absolute inset-2 border border-[#C5A779]/35"
           />
 
           <div className="relative z-10">

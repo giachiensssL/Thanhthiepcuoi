@@ -20,66 +20,56 @@ interface GoldParticle {
   decay: number;
 }
 
-/** Shared full-viewport crimson lotus & crane envelope artwork rendered inside each half-door */
+/** Shared mobile-proportioned crimson lotus envelope artwork rendered inside each half-door */
 const CoverArtworkLayer: React.FC<{ guestName: string; side: 'left' | 'right' }> = ({
   guestName,
   side,
 }) => (
   <div
-    className={`relative flex h-full w-[200%] shrink-0 items-center justify-center overflow-hidden bg-[#8D0E1B] p-0 sm:px-6 sm:py-6 ${
+    className={`relative h-full w-[200%] shrink-0 overflow-hidden bg-[#8D0E1B] ${
       side === 'right' ? '-ml-[100%]' : ''
     }`}
   >
-    {/* Deep crimson silk backdrop gradient around envelope frame */}
-    <div
-      className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_46%,rgba(190,22,38,0.55)_0%,rgba(141,14,27,0.85)_62%,rgba(96,8,16,0.95)_100%)]"
+    <img
+      src="/images/hoavanphongthu-mobile-red.webp"
+      alt=""
       aria-hidden="true"
+      className="pointer-events-none absolute inset-0 h-full w-full select-none object-fill"
     />
-    <div className="paper-grain pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
 
-    {/* Unified upright 736:1583 crimson card across mobile & laptop so laptop displays identically to mobile */}
-    <div className="relative h-full w-full overflow-hidden sm:h-[94dvh] sm:max-h-[920px] sm:w-auto sm:aspect-[736/1583] sm:border sm:border-[#D8B36A]/45 sm:shadow-[0_24px_60px_rgba(38,4,8,0.55)]">
-      <img
-        src="/images/hoavanphongthu-mobile-red.webp"
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full select-none object-fill"
-      />
+    {/* Unified upper-middle safe zone strictly above the bottom pink lotus bud */}
+    <div className="absolute inset-x-[9%] top-[11%] bottom-[31%] z-10 flex flex-col items-center justify-center text-center">
+      {/* Enlarged Scalloped Circular Song Hỷ (囍) Crest scaled proportionally to card width */}
+      <ScallopedSongHyMedallion className="aspect-square w-[36%] max-w-[148px] shrink-0 drop-shadow-[0_12px_26px_rgba(45,5,10,0.48)]" />
 
-      {/* Unified upper-middle safe zone strictly above the bottom pink lotus bud */}
-      <div className="absolute inset-x-[9%] top-[11%] bottom-[31%] z-10 flex flex-col items-center justify-center text-center">
-        {/* Enlarged Scalloped Circular Song Hỷ (囍) Crest scaled proportionally to card width */}
-        <ScallopedSongHyMedallion className="aspect-square w-[36%] max-w-[148px] shrink-0 drop-shadow-[0_12px_26px_rgba(45,5,10,0.48)]" />
+      {/* Flowing "Wedding Invitation" script */}
+      <p
+        style={{ fontFamily: 'var(--font-invite-script)' }}
+        className="mt-4 text-[38px] leading-[1.03] text-[#FFFDF8] drop-shadow-[0_3px_10px_rgba(52,6,12,0.65)]"
+      >
+        Wedding
+        <span className="-mt-0.5 block">Invitation</span>
+      </p>
 
-        {/* Flowing "Wedding Invitation" script */}
-        <p
-          style={{ fontFamily: 'var(--font-invite-script)' }}
-          className="mt-4 text-[38px] leading-[1.03] text-[#FFFDF8] drop-shadow-[0_3px_10px_rgba(52,6,12,0.65)] sm:text-[42px]"
-        >
-          Wedding
-          <span className="-mt-0.5 block">Invitation</span>
-        </p>
-
-        {guestName && (
-          <div className="mt-5 flex max-w-full flex-col items-center">
-            <div className="flex items-center gap-2.5">
-              <span className="h-[1px] w-8 bg-gradient-to-r from-transparent to-[#ECD5A4]" />
-              <span className="font-sans text-[10px] font-semibold tracking-[0.28em] text-[#ECD5A4] uppercase">
-                Trân trọng kính mời
-              </span>
-              <span className="h-[1px] w-8 bg-gradient-to-l from-transparent to-[#ECD5A4]" />
-            </div>
-            <p className="mt-2 max-w-full break-words font-display text-3xl leading-tight font-bold tracking-[0.05em] text-[#FFFDF8] drop-shadow-[0_2px_12px_rgba(236,213,164,0.45)]">
-              {guestName}
-            </p>
-            <div className="mt-2 h-[1px] w-28 bg-gradient-to-r from-transparent via-[#D8B36A] to-transparent" />
+      {guestName && (
+        <div className="mt-5 flex max-w-full flex-col items-center">
+          <div className="flex items-center gap-2.5">
+            <span className="h-[1px] w-8 bg-gradient-to-r from-transparent to-[#ECD5A4]" />
+            <span className="font-sans text-[10px] font-semibold tracking-[0.28em] text-[#ECD5A4] uppercase">
+              Trân trọng kính mời
+            </span>
+            <span className="h-[1px] w-8 bg-gradient-to-l from-transparent to-[#ECD5A4]" />
           </div>
-        )}
+          <p className="mt-2 max-w-full break-words font-display text-3xl leading-tight font-bold tracking-[0.05em] text-[#FFFDF8] drop-shadow-[0_2px_12px_rgba(236,213,164,0.45)]">
+            {guestName}
+          </p>
+          <div className="mt-2 h-[1px] w-28 bg-gradient-to-r from-transparent via-[#D8B36A] to-transparent" />
+        </div>
+      )}
 
-        <p className="mt-5 font-serif text-[13px] italic tracking-[0.08em] text-[#ECD5A4]/95 drop-shadow">
-          {WEDDING_DATA.brand.tagline}
-        </p>
-      </div>
+      <p className="mt-5 font-serif text-[13px] italic tracking-[0.08em] text-[#ECD5A4]/95 drop-shadow">
+        {WEDDING_DATA.brand.tagline}
+      </p>
     </div>
   </div>
 );
@@ -328,32 +318,31 @@ export const Chapter01Envelope: React.FC<Chapter01EnvelopeProps> = ({
       id="chapter-01"
       ref={containerRef}
       aria-label="Chương 01: Phong thư hỷ sự"
-      className="fixed inset-0 z-50 h-dvh w-screen overflow-hidden"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#F6F5F1]"
     >
-      {/* Left Sliding Door (seamless before opening; no center line or drop shadow) */}
-      <div
-        ref={leftDoorRef}
-        className="absolute inset-y-0 left-0 z-10 w-1/2 overflow-hidden"
-      >
-        <CoverArtworkLayer guestName={guestName} side="left" />
-      </div>
+      {/* Centered Mobile-Width Invitation Card Frame (no red bleed outside on laptop) */}
+      <div className="relative h-dvh w-full max-w-[430px] overflow-hidden sm:shadow-[0_20px_56px_rgba(40,28,18,0.16)]">
+        {/* Left Sliding Door */}
+        <div
+          ref={leftDoorRef}
+          className="absolute inset-y-0 left-0 z-10 w-1/2 overflow-hidden"
+        >
+          <CoverArtworkLayer guestName={guestName} side="left" />
+        </div>
 
-      {/* Right Sliding Door (seamless before opening; no center line or drop shadow) */}
-      <div
-        ref={rightDoorRef}
-        className="absolute inset-y-0 right-0 z-10 w-1/2 overflow-hidden"
-      >
-        <CoverArtworkLayer guestName={guestName} side="right" />
-      </div>
+        {/* Right Sliding Door */}
+        <div
+          ref={rightDoorRef}
+          className="absolute inset-y-0 right-0 z-10 w-1/2 overflow-hidden"
+        >
+          <CoverArtworkLayer guestName={guestName} side="right" />
+        </div>
 
-      {/* Compact Articulated In-Place Flapping Cranes Pair (tucked cleanly in upper-right crimson sky) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center p-0 sm:px-6 sm:py-6"
-      >
+        {/* Compact Articulated In-Place Flapping Cranes Pair (tucked cleanly in upper-right crimson sky) */}
         <div
           ref={cardOverlayRef}
-          className="relative h-full w-full sm:h-[94dvh] sm:max-h-[920px] sm:w-auto sm:aspect-[736/1583]"
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-20"
         >
           <div
             ref={cranesRef}
@@ -408,30 +397,30 @@ export const Chapter01Envelope: React.FC<Chapter01EnvelopeProps> = ({
             </div>
           </div>
         </div>
+
+        {/* Center Seam Golden Light Line (hidden until user clicks to open) */}
+        <div
+          ref={seamGlowRef}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-1/2 z-[25] w-3 -translate-x-1/2 bg-gradient-to-b from-transparent via-[#ECD5A4] to-transparent opacity-0 blur-[3px]"
+        />
+
+        {/* Gold Sparkle Canvas Overlay */}
+        <canvas
+          ref={canvasRef}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-30 h-full w-full"
+        />
+
+        {/* Full-cover Click Target to Open Envelope */}
+        <button
+          type="button"
+          onClick={handleOpenEnvelope}
+          disabled={opening}
+          aria-label="Chạm để mở phong thư cưới"
+          className="absolute inset-0 z-30 cursor-pointer bg-transparent focus:outline-none"
+        />
       </div>
-
-      {/* Center Seam Golden Light Line (hidden until user clicks to open) */}
-      <div
-        ref={seamGlowRef}
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-1/2 z-[25] w-3 -translate-x-1/2 bg-gradient-to-b from-transparent via-[#ECD5A4] to-transparent opacity-0 blur-[3px]"
-      />
-
-      {/* Gold Sparkle Canvas Overlay */}
-      <canvas
-        ref={canvasRef}
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-30 h-full w-full"
-      />
-
-      {/* Full-cover / Medallion Click Target to Open Envelope */}
-      <button
-        type="button"
-        onClick={handleOpenEnvelope}
-        disabled={opening}
-        aria-label="Chạm để mở phong thư cưới"
-        className="absolute inset-0 z-30 cursor-pointer bg-transparent focus:outline-none"
-      />
     </section>
   );
 };

@@ -127,50 +127,50 @@ export const Chapter05WeddingDay: React.FC<Chapter05WeddingDayProps> = ({
       id="chapter-05"
       ref={sectionRef}
       aria-label="Chương 05: Thông tin ngày cưới"
-      className="paper-grain relative overflow-hidden bg-[#FFFDF8] px-4 py-12 sm:px-8 sm:py-16"
+      className="paper-grain relative overflow-hidden bg-[#FFFDF8] px-4 py-12"
     >
-      <div className="mx-auto max-w-[740px]">
+      <div className="mx-auto">
         {/* Header */}
         <header className="mx-auto max-w-xl text-center">
-          <p className="font-display text-[11px] tracking-[0.32em] text-[#8F1728] uppercase sm:text-xs">
+          <p className="font-display text-[11px] tracking-[0.32em] text-[#8F1728] uppercase">
             CHAPTER V · OUR SPECIAL DAY
           </p>
-          <h2 className="mt-2 font-display text-3xl font-semibold tracking-[0.04em] text-[#493023] sm:text-5xl">
+          <h2 className="mt-2 font-display text-3xl font-semibold tracking-[0.04em] text-[#493023]">
             {WEDDING_DATA.ceremony.eventTitle}
           </h2>
-          <FloralDivider className="mx-auto mt-4 h-6 w-44 sm:w-48" color="#D8B36A" accent="#E9A6A0" />
+          <FloralDivider className="mx-auto mt-4 h-6 w-44" color="#D8B36A" accent="#E9A6A0" />
         </header>
 
-        {/* A. Couple & Family (Symmetric 2-column Ceremonial Layout on all devices) */}
-        <div className="mt-10 border-y border-[#D8B36A]/50 py-8 sm:mt-12 sm:py-10">
-          <div className="grid grid-cols-2 gap-3 text-center sm:gap-10">
-            <div className="space-y-1 border-r border-[#D8B36A]/35 pr-2 sm:space-y-1.5 sm:pr-6">
-              <p className="font-display text-[11px] font-semibold tracking-[0.2em] text-[#8F1728] uppercase sm:text-xs sm:tracking-[0.26em]">
+        {/* A. Couple & Family (Symmetric 2-column Ceremonial Layout) */}
+        <div className="mt-10 border-y border-[#D8B36A]/50 py-8">
+          <div className="grid grid-cols-2 gap-3 text-center">
+            <div className="space-y-1 border-r border-[#D8B36A]/35 pr-2">
+              <p className="font-display text-[11px] font-semibold tracking-[0.2em] text-[#8F1728] uppercase">
                 {WEDDING_DATA.families.groomSide.title}
               </p>
-              <p className="pt-1 font-serif text-xs font-medium text-[#493023] sm:text-base">
+              <p className="pt-1 font-serif text-xs font-medium text-[#493023]">
                 {WEDDING_DATA.families.groomSide.father}
               </p>
-              <p className="font-serif text-xs font-medium text-[#493023] sm:text-base">
+              <p className="font-serif text-xs font-medium text-[#493023]">
                 {WEDDING_DATA.families.groomSide.mother}
               </p>
-              <p className="pt-1 text-[10px] leading-snug text-[#6F5140] sm:text-xs">
+              <p className="pt-1 text-[10px] leading-snug text-[#6F5140]">
                 {WEDDING_DATA.families.groomSide.address}
               </p>
             </div>
 
-            <div className="space-y-1 pl-2 sm:space-y-1.5 sm:pl-4">
-              <p className="font-display text-[11px] font-semibold tracking-[0.2em] text-[#8F1728] uppercase sm:text-xs sm:tracking-[0.26em]">
+            <div className="space-y-1 pl-2">
+              <p className="font-display text-[11px] font-semibold tracking-[0.2em] text-[#8F1728] uppercase">
                 {WEDDING_DATA.families.brideSide.title}
               </p>
-              <p className="pt-1 font-serif text-xs font-medium text-[#493023] sm:text-base">
+              <p className="pt-1 font-serif text-xs font-medium text-[#493023]">
                 {WEDDING_DATA.families.brideSide.father}
               </p>
-              <p className="font-serif text-xs font-medium text-[#493023] sm:text-base">
+              <p className="font-serif text-xs font-medium text-[#493023]">
                 {WEDDING_DATA.families.brideSide.mother}
               </p>
               {WEDDING_DATA.families.brideSide.address && (
-                <p className="pt-1 text-[10px] text-[#6F5140] sm:text-xs">
+                <p className="pt-1 text-[10px] text-[#6F5140]">
                   {WEDDING_DATA.families.brideSide.address}
                 </p>
               )}
@@ -178,12 +178,12 @@ export const Chapter05WeddingDay: React.FC<Chapter05WeddingDayProps> = ({
           </div>
 
           {/* Official Invitation Wording (Nội dung lời mời) */}
-          <div className="mx-auto mt-8 max-w-2xl border border-[#D8B36A]/45 bg-[#F5EBD8]/50 px-4 py-7 text-center sm:mt-10 sm:px-8 sm:py-8">
+          <div className="mx-auto mt-8 border border-[#D8B36A]/45 bg-[#F5EBD8]/50 px-4 py-7 text-center">
             <p className="font-display text-sm font-semibold tracking-[0.28em] text-[#8F1728] uppercase">
               {WEDDING_DATA.ceremony.invitationBlock.heading}
             </p>
             {guestName && (
-              <p className="mt-2 font-display text-2xl font-semibold tracking-wide text-[#493023] sm:text-3xl">
+              <p className="mt-2 font-display text-2xl font-semibold tracking-wide text-[#493023]">
                 {guestName}
               </p>
             )}
@@ -197,13 +197,13 @@ export const Chapter05WeddingDay: React.FC<Chapter05WeddingDayProps> = ({
             )}
 
             <div className="mt-5 space-y-1">
-              <p className="font-script text-4xl leading-[1.2] text-[#9E2E3C] sm:text-5xl">
+              <p className="font-script text-4xl leading-[1.2] text-[#9E2E3C]">
                 {WEDDING_DATA.couple.groom.fullName}
               </p>
-              <p className="font-display text-3xl font-bold italic text-[#9E2E3C] sm:text-4xl">
+              <p className="font-display text-3xl font-bold italic text-[#9E2E3C]">
                 &amp;
               </p>
-              <p className="font-script text-4xl leading-[1.2] text-[#9E2E3C] sm:text-5xl">
+              <p className="font-script text-4xl leading-[1.2] text-[#9E2E3C]">
                 {WEDDING_DATA.couple.bride.fullName}
               </p>
             </div>
@@ -211,19 +211,19 @@ export const Chapter05WeddingDay: React.FC<Chapter05WeddingDayProps> = ({
             <p className="mt-5 text-xs tracking-[0.14em] text-[#6F5140] uppercase">
               {WEDDING_DATA.ceremony.invitationBlock.leadTime}
             </p>
-            <p className="mt-2 font-display text-xl font-semibold tracking-[0.14em] text-[#8F1728] uppercase sm:text-2xl">
+            <p className="mt-2 font-display text-xl font-semibold tracking-[0.14em] text-[#8F1728] uppercase">
               {WEDDING_DATA.ceremony.timeDisplayUpper}
             </p>
-            <p className="mt-1 font-display text-3xl font-semibold tracking-[0.16em] text-[#493023] sm:text-4xl">
+            <p className="mt-1 font-display text-3xl font-semibold tracking-[0.16em] text-[#493023]">
               {WEDDING_DATA.ceremony.slashDate}
             </p>
-            <p className="mt-1 font-serif text-xs italic text-[#6F5140] sm:text-sm">
+            <p className="mt-1 font-serif text-xs italic text-[#6F5140]">
               {WEDDING_DATA.ceremony.lunarNote}
             </p>
 
             <div className="mt-5 border-t border-[#D8B36A]/35 pt-4">
               <p className="text-sm font-semibold text-[#493023]">{WEDDING_DATA.venue.name}</p>
-              <p className="mt-1 text-xs text-[#6F5140] sm:text-sm">{WEDDING_DATA.venue.address}</p>
+              <p className="mt-1 text-xs text-[#6F5140]">{WEDDING_DATA.venue.address}</p>
               <p className="mt-3 font-serif text-xs italic text-[#8F1728]">
                 {WEDDING_DATA.ceremony.invitationBlock.closing}
               </p>
@@ -231,12 +231,12 @@ export const Chapter05WeddingDay: React.FC<Chapter05WeddingDayProps> = ({
           </div>
         </div>
 
-        {/* B & C. Artistic December 2026 Calendar + Real-time Countdown (Unified editorial stack) */}
-        <div className="mt-10 grid gap-8 sm:mt-14">
+        {/* B & C. Artistic December 2026 Calendar + Real-time Countdown */}
+        <div className="mt-10 grid gap-8">
           {/* C. Tấm Lịch Tháng 12/2026 Mỹ Thuật */}
           <div
             ref={calendarRef}
-            className="ivory-silk-texture relative flex flex-col items-center justify-between border border-[#D8B36A]/70 px-5 py-8 text-center shadow-[0_18px_45px_rgba(73,48,35,0.08)] sm:px-7"
+            className="ivory-silk-texture relative flex flex-col items-center justify-between border border-[#D8B36A]/70 px-5 py-8 text-center shadow-[0_18px_45px_rgba(73,48,35,0.08)]"
           >
             <CornerFiligree className="absolute top-2.5 left-2.5 h-8 w-8" />
             <CornerFiligree className="absolute top-2.5 right-2.5 h-8 w-8 rotate-90" />
@@ -293,7 +293,7 @@ export const Chapter05WeddingDay: React.FC<Chapter05WeddingDayProps> = ({
           </div>
 
           {/* B. Real-time Countdown */}
-          <div className="red-silk-texture paper-grain relative flex flex-col items-center justify-center border border-[#D8B36A]/65 px-4 py-9 text-center text-[#FFFDF8] sm:px-6 sm:py-10">
+          <div className="red-silk-texture paper-grain relative flex flex-col items-center justify-center border border-[#D8B36A]/65 px-4 py-9 text-center text-[#FFFDF8]">
             <p className="font-display text-xs tracking-[0.3em] text-[#ECD5A4] uppercase">
               COUNTDOWN TO FOREVER
             </p>
@@ -312,7 +312,7 @@ export const Chapter05WeddingDay: React.FC<Chapter05WeddingDayProps> = ({
               </div>
             ) : (
               <>
-                <div className="mt-6 grid w-full max-w-sm grid-cols-4 gap-1.5 sm:gap-4">
+                <div className="mt-6 grid w-full max-w-sm grid-cols-4 gap-1.5">
                   {[
                     { value: countdown.days, label: 'Ngày' },
                     { value: countdown.hours, label: 'Giờ' },
@@ -321,12 +321,12 @@ export const Chapter05WeddingDay: React.FC<Chapter05WeddingDayProps> = ({
                   ].map((unit) => (
                     <div
                       key={unit.label}
-                      className="min-w-0 border border-[#D8B36A]/45 bg-[#680E1B]/55 px-1.5 py-3 sm:px-2 sm:py-3.5"
+                      className="min-w-0 border border-[#D8B36A]/45 bg-[#680E1B]/55 px-1.5 py-3"
                     >
-                      <span className="block font-display text-2xl font-semibold tabular-nums text-[#FFFDF8] sm:text-4xl">
+                      <span className="block font-display text-2xl font-semibold tabular-nums text-[#FFFDF8]">
                         {String(unit.value).padStart(2, '0')}
                       </span>
-                      <span className="mt-1 block text-[10px] tracking-[0.14em] text-[#ECD5A4] uppercase sm:tracking-[0.18em]">
+                      <span className="mt-1 block text-[10px] tracking-[0.14em] text-[#ECD5A4] uppercase">
                         {unit.label}
                       </span>
                     </div>
@@ -351,7 +351,7 @@ export const Chapter05WeddingDay: React.FC<Chapter05WeddingDayProps> = ({
             </h3>
           </div>
 
-          <div className="mx-auto mt-10 grid max-w-4xl gap-6 sm:grid-cols-2">
+          <div className="mx-auto mt-10 grid grid-cols-1 gap-4">
             {WEDDING_DATA.ceremony.schedule.map((item) => (
               <div
                 key={item.time}
@@ -372,7 +372,7 @@ export const Chapter05WeddingDay: React.FC<Chapter05WeddingDayProps> = ({
         </div>
 
         {/* E. Wedding Location & Interactive Map (unified column) */}
-        <div ref={mapRef} className="mt-14 border border-[#D8B36A]/55 bg-[#F5EBD8]/55 p-4 sm:p-8">
+        <div ref={mapRef} className="mt-14 border border-[#D8B36A]/55 bg-[#F5EBD8]/55 p-4">
           <div className="grid items-center gap-6">
             <div>
               <div className="aspect-[16/10] overflow-hidden border border-[#D8B36A]/45">

@@ -122,25 +122,25 @@ export const Chapter06WithLove: React.FC<Chapter06WithLoveProps> = ({ guestName 
       aria-label="Chương 06: Xác nhận tham dự, Bình luận & Mừng cưới"
       className="ivory-silk-texture paper-grain relative overflow-hidden"
     >
-      <div className="mx-auto max-w-[740px] px-4 py-12 sm:px-8 sm:py-16">
+      <div className="mx-auto px-4 py-12">
         {/* Chapter Header */}
         <header className="mx-auto max-w-xl text-center">
-          <p className="font-display text-[11px] tracking-[0.32em] text-[#8F1728] uppercase sm:text-xs">
+          <p className="font-display text-[11px] tracking-[0.32em] text-[#8F1728] uppercase">
             CHAPTER VI · WITH LOVE
           </p>
-          <h2 className="mt-2 font-display text-3xl font-semibold tracking-[0.04em] text-[#493023] sm:text-5xl">
+          <h2 className="mt-2 font-display text-3xl font-semibold tracking-[0.04em] text-[#493023]">
             Hồi Đáp &amp; Lưu Bút
           </h2>
-          <p className="mt-2.5 font-serif text-xs italic text-[#6F5140] sm:text-sm">
+          <p className="mt-2.5 font-serif text-xs italic text-[#6F5140]">
             Khép lại cuốn nhật ký tình yêu bằng sự hiện diện và những lời chúc phúc chân thành
           </p>
-          <FloralDivider className="mx-auto mt-4 h-6 w-44 sm:mt-5 sm:w-48" color="#D8B36A" accent="#E9A6A0" />
+          <FloralDivider className="mx-auto mt-4 h-6 w-44" color="#D8B36A" accent="#E9A6A0" />
         </header>
 
         {/* A. RSVP + B. Real-Time Comments & Wishes */}
-        <div className="mt-10 grid gap-8 sm:mt-12 sm:gap-10">
+        <div className="mt-10 grid gap-8">
           {/* A. RSVP Form */}
-          <div className="relative border border-[#D8B36A]/65 bg-[#FFFDF8] p-5 shadow-[0_18px_42px_rgba(73,48,35,0.08)] sm:p-8">
+          <div className="relative border border-[#D8B36A]/65 bg-[#FFFDF8] p-5 shadow-[0_18px_42px_rgba(73,48,35,0.08)]">
             <CornerFiligree className="absolute top-2 left-2 h-8 w-8" />
             <CornerFiligree className="absolute right-2 bottom-2 h-8 w-8 rotate-180" />
 
@@ -209,7 +209,7 @@ export const Chapter06WithLove: React.FC<Chapter06WithLoveProps> = ({ guestName 
                   <span className="block text-xs font-medium tracking-[0.14em] text-[#493023] uppercase">
                     Xác nhận tham dự *
                   </span>
-                  <div className="mt-2.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                  <div className="mt-2.5 grid grid-cols-1 gap-2.5">
                     <button
                       type="button"
                       onClick={() => setAttending('yes')}
@@ -292,8 +292,8 @@ export const Chapter06WithLove: React.FC<Chapter06WithLoveProps> = ({ guestName 
             )}
           </div>
 
-          {/* B. Real-Time Comments & Wishes (Zero Demo Data) */}
-          <div className="relative border border-[#D8B36A]/65 bg-[#FFFDF8] p-5 shadow-[0_18px_42px_rgba(73,48,35,0.08)] sm:p-8">
+          {/* B. Real-Time Comments & Wishes */}
+          <div className="relative border border-[#D8B36A]/65 bg-[#FFFDF8] p-5 shadow-[0_18px_42px_rgba(73,48,35,0.08)]">
             <div className="flex items-start justify-between border-b border-[#D8B36A]/40 pb-3">
               <div>
                 <p className="font-display text-xs tracking-[0.26em] text-[#8F1728] uppercase">
@@ -307,7 +307,7 @@ export const Chapter06WithLove: React.FC<Chapter06WithLoveProps> = ({ guestName 
             </div>
 
             <form onSubmit={handleWishSubmit} className="mt-5 space-y-4" noValidate>
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4">
                 <input
                   type="text"
                   value={wishName}
@@ -357,19 +357,19 @@ export const Chapter06WithLove: React.FC<Chapter06WithLoveProps> = ({ guestName 
         </div>
 
         {/* C. Wedding Gift (3D Imperial Red Box & Antique Gold Ribbon) */}
-        <div className="mt-14 border border-[#D8B36A]/65 bg-[#FFFDF8]/90 px-5 py-10 text-center sm:px-10 sm:py-14">
+        <div className="mt-14 border border-[#D8B36A]/65 bg-[#FFFDF8]/90 px-5 py-10 text-center">
           <p className="font-display text-xs tracking-[0.3em] text-[#8F1728] uppercase">
             WEDDING GIFT · HỘP QUÀ MỪNG CƯỚI
           </p>
           <h3 className="mt-1.5 font-display text-3xl font-semibold text-[#493023]">
             Gửi Trao Tâm Tình
           </h3>
-          <p className="mx-auto mt-2 max-w-lg text-xs leading-relaxed text-[#6F5140] sm:text-sm">
+          <p className="mx-auto mt-2 max-w-lg text-xs leading-relaxed text-[#6F5140]">
             Nếu quý vị ở xa và mong muốn gửi món quà chúc phúc đến đôi uyên ương, xin hãy chạm vào
             hộp quà hỷ sự bên dưới.
           </p>
 
-          <div className="perspective-1600 mt-16 flex flex-col items-center sm:mt-18">
+          <div className="perspective-1600 mt-16 flex flex-col items-center">
             <button
               type="button"
               onClick={() => setGiftOpened((v) => !v)}
@@ -509,23 +509,23 @@ export const Chapter06WithLove: React.FC<Chapter06WithLoveProps> = ({ guestName 
       </div>
 
       {/* D. THANK YOU FINALE */}
-      <footer className="red-silk-texture paper-grain relative overflow-hidden px-5 pt-18 pb-28 text-center text-[#FFFDF8] sm:pt-24 sm:pb-32">
+      <footer className="red-silk-texture paper-grain relative overflow-hidden px-5 pt-18 pb-28 text-center text-[#FFFDF8]">
         <FloatingPetals count={10} tone="red" />
 
         <div className="relative z-10 mx-auto max-w-xl">
           <SongHyCrest className="mx-auto h-20 w-20" fillColor="#D8B36A" />
 
-          <h2 className="mt-6 font-display text-5xl font-medium italic tracking-wide text-[#FFFDF8] sm:text-6xl">
+          <h2 className="mt-6 font-display text-5xl font-medium italic tracking-wide text-[#FFFDF8]">
             {WEDDING_DATA.thankYou.title}
           </h2>
 
           <FloralDivider className="mx-auto my-5 h-6 w-48" color="#D8B36A" accent="#E9A6A0" />
 
-          <p className="font-serif text-sm leading-relaxed text-[#F5EBD8] sm:text-base">
+          <p className="font-serif text-sm leading-relaxed text-[#F5EBD8]">
             {WEDDING_DATA.thankYou.message}
           </p>
 
-          <p className="mt-8 font-script text-3xl leading-snug text-[#ECD5A4] sm:text-5xl">
+          <p className="mt-8 font-script text-3xl leading-snug text-[#ECD5A4]">
             {WEDDING_DATA.couple.groom.shortName} &amp; {WEDDING_DATA.couple.bride.shortName}
           </p>
           <p className="mt-2 font-display text-base tracking-[0.28em] text-[#FFFDF8]/90">

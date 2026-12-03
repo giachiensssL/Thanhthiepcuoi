@@ -10,21 +10,21 @@ export const FinalWeddingMemory: React.FC<FinalWeddingMemoryProps> = ({ onOpenHe
   const { finalMemory } = WEDDING_DATA.loveStory;
 
   return (
-    <div className="final-heart-block relative mt-16 flex flex-col items-center pt-6 text-center sm:mt-20">
+    <div className="final-heart-block relative mt-16 flex flex-col items-center pt-6 text-center">
       {/* Connector line leading into heart */}
       <div className="mb-4 h-10 w-[1px] bg-[#C5A779]" aria-hidden="true" />
 
       {/* Botanical Sprigs flanking the Heart Portrait */}
       <div className="relative flex items-center justify-center">
-        <BotanicalSprig className="absolute -bottom-3 -left-10 h-16 w-16 opacity-80 sm:-left-14" />
-        <BotanicalSprig flip className="absolute -bottom-3 -right-10 h-16 w-16 opacity-80 sm:-right-14" />
+        <BotanicalSprig className="absolute -bottom-3 -left-10 h-16 w-16 opacity-80" />
+        <BotanicalSprig flip className="absolute -bottom-3 -right-10 h-16 w-16 opacity-80" />
 
         {/* Heart-Shaped Final Wedding Photograph with Champagne-Gold Border */}
         <button
           type="button"
           onClick={onOpenHeartPhoto}
           aria-label="Xem ảnh cưới trái tim toàn màn hình"
-          className="final-heart-frame group relative h-56 w-60 cursor-pointer focus:outline-none sm:h-64 sm:w-72"
+          className="final-heart-frame group relative h-56 w-60 cursor-pointer focus:outline-none"
         >
           <svg
             viewBox="0 0 260 240"
@@ -60,16 +60,16 @@ export const FinalWeddingMemory: React.FC<FinalWeddingMemoryProps> = ({ onOpenHe
 
       {/* HAPPILY EVER AFTER & Message */}
       <div className="final-heart-text mt-6 space-y-2">
-        <p className="font-display text-2xl font-semibold tracking-[0.2em] text-[#536453] uppercase sm:text-3xl">
+        <p className="font-display text-2xl font-semibold tracking-[0.2em] text-[#536453] uppercase">
           {finalMemory.enTitle}
         </p>
-        <p className="font-display text-base font-medium tracking-[0.22em] text-[#C5A779] sm:text-lg">
+        <p className="font-display text-base font-medium tracking-[0.22em] text-[#C5A779]">
           {finalMemory.date}
         </p>
-        <p className="pt-1 font-script text-4xl leading-tight text-[#756052] sm:text-5xl">
+        <p className="pt-1 font-script text-4xl leading-tight text-[#756052]">
           {WEDDING_DATA.couple.groom.shortName} &amp; {WEDDING_DATA.couple.bride.shortName}
         </p>
-        <p className="mx-auto max-w-md pt-2 font-sans text-xs leading-relaxed text-[#756052] sm:text-sm">
+        <p className="mx-auto max-w-md pt-2 font-sans text-xs leading-relaxed text-[#756052]">
           “{finalMemory.message}”
         </p>
       </div>
