@@ -274,21 +274,43 @@ export const InviteGeneratorPage: React.FC<{ onBackToWedding: () => void }> = ({
                         {item.url}
                       </p>
                     </div>
-                    <div className="flex shrink-0 items-center gap-2">
+                    <div className="flex flex-wrap shrink-0 items-center gap-2">
                       <button
                         type="button"
                         onClick={() => handleCopy(item.id, item.url)}
-                        className="inline-flex items-center gap-1 border border-[#8F1728] bg-[#8F1728] px-3 py-1.5 text-[11px] font-medium text-[#FFFDF8]"
+                        className="inline-flex items-center gap-1 border border-[#8F1728] bg-[#8F1728] px-3 py-1.5 text-[11px] font-medium text-[#FFFDF8] transition-colors hover:bg-[#680E1B]"
                       >
                         {copiedId === item.id ? (
                           <>
                             <Check className="h-3 w-3" />
-                            <span>Đã chép</span>
+                            <span>Đã chép link</span>
                           </>
                         ) : (
                           <>
                             <Copy className="h-3 w-3" />
                             <span>Chép link</span>
+                          </>
+                        )}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          handleCopy(
+                            `${item.id}-msg`,
+                            buildShareMessage(item.guestName, item.url, item.customNote),
+                          )
+                        }
+                        className="inline-flex items-center gap-1 border border-[#D8B36A] bg-[#FFFDF8] px-3 py-1.5 text-[11px] font-medium text-[#493023] transition-colors hover:bg-[#EADBC0]"
+                      >
+                        {copiedId === `${item.id}-msg` ? (
+                          <>
+                            <Check className="h-3 w-3 text-[#8F1728]" />
+                            <span>Đã chép lời mời</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="h-3 w-3 text-[#8F1728]" />
+                            <span>Sao chép lời mời gửi Zalo</span>
                           </>
                         )}
                       </button>
