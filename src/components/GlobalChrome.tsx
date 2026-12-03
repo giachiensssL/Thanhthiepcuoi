@@ -60,8 +60,6 @@ export const GlobalChrome: React.FC<GlobalChromeProps> = ({
 
   // Quick Wish Messaging Bar state
   const [quickMessage, setQuickMessage] = useState('');
-  const [quickName, setQuickName] = useState(guestName);
-  const [composerExpanded, setComposerExpanded] = useState(false);
   const [quickFeedback, setQuickFeedback] = useState<string | null>(null);
   const [sendingQuick, setSendingQuick] = useState(false);
 
@@ -168,19 +166,11 @@ export const GlobalChrome: React.FC<GlobalChromeProps> = ({
   const handleQuickWishSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const cleanMsg = quickMessage.trim();
-    const cleanName = quickName.trim();
+    const senderName = guestName.trim() || 'Khách Quý';
 
-    if (!cleanMsg) {
-      setComposerExpanded(true);
-      return;
-    }
-    if (cleanName.length < 2) {
-      setComposerExpanded(true);
-      setQuickFeedback('Vui lòng nhập tên của bạn trước khi gửi.');
-      return;
-    }
     if (cleanMsg.length < 3) {
-      setQuickFeedback('Lời chúc cần ít nhất 3 ký tự.');
+      setQuickFeedback('Vui lòng nhập lời chúc (ít nhất 3 ký tự).');
+      window.setTimeout(() => setQuickFeedback(null), 2600);
       return;
     }
 
@@ -189,7 +179,7 @@ export const GlobalChrome: React.FC<GlobalChromeProps> = ({
 
     const entry: RealtimeWishEntry = {
       id: `wish-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-      name: cleanName,
+      name: senderName,
       message: cleanMsg,
       createdAt: Date.now(),
     };
@@ -200,7 +190,6 @@ export const GlobalChrome: React.FC<GlobalChromeProps> = ({
 
     setSendingQuick(false);
     setQuickMessage('');
-    setComposerExpanded(false);
     setQuickFeedback('Đã gửi lời chúc thành công ♥');
     window.setTimeout(() => setQuickFeedback(null), 2600);
   };
@@ -257,7 +246,7 @@ export const GlobalChrome: React.FC<GlobalChromeProps> = ({
       )}
 
       {/* 2B. Left-Side Livestream Real-Time Wishes Overlay (trôi bên trái như livestream) */}
-      {envelopeOpened && visibleStreamWishes.length > 0 && !composerExpanded && (
+      {envelopeOpened && visibleStreamWishes.length > 0 && (
         <div
           aria-live="polite"
           className="pointer-events-none fixed bottom-18 left-2.5 z-30 flex w-[182px] flex-col gap-1.5 sm:bottom-20 sm:left-5 sm:w-[270px]"
@@ -298,49 +287,16 @@ export const GlobalChrome: React.FC<GlobalChromeProps> = ({
 
       {/* 3. Global Floating Control Bar + Quick Wish Bar + Pink Heart + Small Gift Box */}
       <div className="pointer-events-none fixed right-0 bottom-3 left-0 z-40 flex flex-col items-center px-2.5 pb-[env(safe-area-inset-bottom)] sm:right-5 sm:bottom-5 sm:left-auto sm:items-end sm:px-0">
-        {/* Feedback toast or compact Name drawer when composing a quick wish */}
+        {/* Compact feedback toast after sending quick wish */}
         <AnimatePresence>
-          {envelopeOpened && (composerExpanded || quickFeedback) && (
+          {envelopeOpened && quickFeedback && (
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 8 }}
-              className="pointer-events-auto mb-2 w-full max-w-[400px] rounded-2xl border border-[#D8B36A]/70 bg-[#FFFDF8]/96 px-4 py-3 shadow-[0_14px_34px_rgba(73,48,35,0.2)] backdrop-blur-md"
+              className="pointer-events-auto mb-2 w-full max-w-[360px] rounded-full border border-[#D8B36A]/70 bg-[#FFFDF8]/96 px-4 py-2 text-center shadow-[0_14px_34px_rgba(73,48,35,0.2)] backdrop-blur-md"
             >
-              {composerExpanded && (
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between">
-                    <span className="font-display text-xs font-semibold tracking-[0.16em] text-[#8F1728] uppercase">
-                      Gửi lời chúc nhanh
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => setComposerExpanded(false)}
-                      aria-label="Thu gọn khung nhập tên"
-                      className="rounded-full p-1 text-[#6F5140] hover:bg-[#F5EBD8]"
-                    >
-                      <X className="h-3.5 w-3.5" />
-                    </button>
-                  </div>
-                  <input
-                    type="text"
-                    value={quickName}
-                    onChange={(e) => setQuickName(e.target.value)}
-                    placeholder="Tên của bạn *"
-                    aria-label="Tên người gửi lời chúc nhanh"
-                    className="w-full border-b border-[#D8B36A] bg-transparent py-1.5 text-[16px] text-[#493023] placeholder:text-[#6F5140]/55 focus:border-[#8F1728] focus:outline-none sm:text-xs"
-                  />
-                </div>
-              )}
-              {quickFeedback && (
-                <p
-                  className={`text-xs font-medium ${
-                    composerExpanded ? 'mt-2' : ''
-                  } text-[#8F1728]`}
-                >
-                  {quickFeedback}
-                </p>
-              )}
+              <p className="text-xs font-medium text-[#8F1728]">{quickFeedback}</p>
             </motion.div>
           )}
         </AnimatePresence>
@@ -371,7 +327,6 @@ export const GlobalChrome: React.FC<GlobalChromeProps> = ({
               <input
                 type="text"
                 value={quickMessage}
-                onFocus={() => setComposerExpanded(true)}
                 onChange={(e) => setQuickMessage(e.target.value)}
                 placeholder="Gửi lời chúc..."
                 aria-label="Nhập lời chúc nhanh"
