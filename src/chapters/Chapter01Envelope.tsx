@@ -26,57 +26,65 @@ const CoverArtworkLayer: React.FC<{ guestName: string; side: 'left' | 'right' }>
   side,
 }) => (
   <div
-    className={`relative flex h-full w-[200%] shrink-0 items-center justify-center overflow-hidden bg-[#E5D6B2] px-3 py-4 sm:px-6 sm:py-6 ${
+    className={`relative flex h-full w-[200%] shrink-0 items-center justify-center overflow-hidden bg-[#E5D6B2] p-0 sm:px-6 sm:py-6 ${
       side === 'right' ? '-ml-[100%]' : ''
     }`}
   >
-    {/* Warm silk backdrop gradient behind the vintage envelope sheet */}
+    {/* Warm silk backdrop gradient behind the vintage envelope sheet (visible around desktop card) */}
     <div
       className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_46%,rgba(250,240,214,0.65)_0%,rgba(229,214,178,0.45)_62%,rgba(196,174,132,0.45)_100%)]"
       aria-hidden="true"
     />
     <div className="paper-grain pointer-events-none absolute inset-0 opacity-65" aria-hidden="true" />
 
-    {/* Exact 736:1103 aspect-ratio card so typography coordinates never overlap the lotus or cranes on any screen */}
-    <div className="relative aspect-[736/1103] w-[min(94vw,calc(88dvh*0.6673))] max-w-[520px] overflow-hidden border border-[#B08B42]/45 shadow-[0_20px_50px_rgba(73,48,35,0.18)]">
+    {/* Full-bleed edge-to-edge on mobile (736:1583); proportioned 736:1103 framed sheet on tablet/desktop */}
+    <div className="relative h-full w-full overflow-hidden sm:h-auto sm:aspect-[736/1103] sm:w-[min(92vw,calc(90dvh*0.6673))] sm:max-w-[540px] sm:border sm:border-[#B08B42]/45 sm:shadow-[0_20px_50px_rgba(73,48,35,0.18)]">
+      {/* Mobile full-screen artwork (lotus stays in bottom ~28%, borders intact) */}
+      <img
+        src="/images/hoavanphongthu-mobile.webp"
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover object-center sm:hidden"
+      />
+      {/* Tablet / Desktop artwork */}
       <img
         src="/images/hoavanphongthu.webp"
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full select-none object-fill"
+        className="pointer-events-none absolute inset-0 hidden h-full w-full select-none object-fill sm:block"
       />
 
-      {/* Safe upper-middle zone strictly above the top pink lotus bud (top 9% -> 58%) */}
-      <div className="absolute inset-x-[9%] top-[9%] bottom-[42%] z-10 flex flex-col items-center justify-center text-center">
+      {/* Safe upper-middle zone strictly above the top pink lotus bud (mobile 10%->67%, desktop 9%->58%) */}
+      <div className="absolute inset-x-[9%] top-[10%] bottom-[33%] z-10 flex flex-col items-center justify-center text-center sm:top-[9%] sm:bottom-[42%]">
         {/* Scalloped Circular Song Hỷ (囍) Crest */}
-        <ScallopedSongHyMedallion className="h-[72px] w-[72px] shrink-0 drop-shadow-[0_8px_18px_rgba(73,48,35,0.18)] sm:h-28 sm:w-28" />
+        <ScallopedSongHyMedallion className="h-28 w-28 shrink-0 drop-shadow-[0_8px_18px_rgba(73,48,35,0.18)] sm:h-28 sm:w-28" />
 
         {/* Flowing "Wedding Invitation" script */}
         <p
           style={{ fontFamily: 'var(--font-invite-script)' }}
-          className="mt-1.5 text-[28px] leading-[1.03] text-[#8F1728] drop-shadow-[0_2px_8px_rgba(248,233,200,0.95)] sm:mt-2.5 sm:text-4xl"
+          className="mt-2.5 text-4xl leading-[1.03] text-[#8F1728] drop-shadow-[0_2px_8px_rgba(248,233,200,0.95)] sm:text-4xl"
         >
           Wedding
           <span className="-mt-0.5 block">Invitation</span>
         </p>
 
         {guestName && (
-          <div className="mt-2 flex max-w-full flex-col items-center sm:mt-3">
-            <div className="flex items-center gap-2 sm:gap-3">
-              <span className="h-[1px] w-6 bg-gradient-to-r from-transparent to-[#9B783B] sm:w-10" />
-              <span className="font-sans text-[9px] font-semibold tracking-[0.24em] text-[#5D4334] uppercase sm:text-[10px] sm:tracking-[0.28em]">
+          <div className="mt-3.5 flex max-w-full flex-col items-center sm:mt-3">
+            <div className="flex items-center gap-2.5 sm:gap-3">
+              <span className="h-[1px] w-7 bg-gradient-to-r from-transparent to-[#9B783B] sm:w-10" />
+              <span className="font-sans text-[10px] font-semibold tracking-[0.26em] text-[#5D4334] uppercase sm:tracking-[0.28em]">
                 Trân trọng kính mời
               </span>
-              <span className="h-[1px] w-6 bg-gradient-to-l from-transparent to-[#9B783B] sm:w-10" />
+              <span className="h-[1px] w-7 bg-gradient-to-l from-transparent to-[#9B783B] sm:w-10" />
             </div>
-            <p className="mt-1 max-w-full break-words font-display text-[22px] leading-tight font-bold tracking-[0.04em] text-[#8F1728] drop-shadow-[0_2px_10px_rgba(255,253,248,0.95)] sm:mt-1.5 sm:text-3xl">
+            <p className="mt-1.5 max-w-full break-words font-display text-3xl leading-tight font-bold tracking-[0.05em] text-[#8F1728] drop-shadow-[0_2px_10px_rgba(255,253,248,0.95)] sm:text-3xl">
               {guestName}
             </p>
-            <div className="mt-1 h-[1px] w-20 bg-gradient-to-r from-transparent via-[#9B783B] to-transparent sm:w-28" />
+            <div className="mt-1.5 h-[1px] w-24 bg-gradient-to-r from-transparent via-[#9B783B] to-transparent sm:w-28" />
           </div>
         )}
 
-        <p className="mt-2 font-serif text-[11px] font-medium italic tracking-[0.06em] text-[#5D4334] drop-shadow-[0_1px_4px_rgba(248,233,200,0.95)] sm:mt-2.5 sm:text-xs">
+        <p className="mt-3 font-serif text-xs font-medium italic tracking-[0.06em] text-[#5D4334] drop-shadow-[0_1px_4px_rgba(248,233,200,0.95)] sm:mt-2.5">
           {WEDDING_DATA.brand.tagline}
         </p>
       </div>
