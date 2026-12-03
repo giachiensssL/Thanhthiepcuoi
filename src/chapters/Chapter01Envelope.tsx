@@ -37,54 +37,46 @@ const CoverArtworkLayer: React.FC<{ guestName: string; side: 'left' | 'right' }>
     />
     <div className="paper-grain pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
 
-    {/* Full-bleed edge-to-edge on mobile (736:1583); proportioned 736:1103 framed sheet on tablet/desktop */}
-    <div className="relative h-full w-full overflow-hidden sm:h-auto sm:aspect-[736/1103] sm:w-[min(92vw,calc(90dvh*0.6673))] sm:max-w-[540px] sm:border sm:border-[#D8B36A]/45 sm:shadow-[0_24px_60px_rgba(38,4,8,0.55)]">
-      {/* Mobile full-screen crimson artwork (keeps exact border & pink lotus; cranes rendered on animated layer) */}
+    {/* Unified upright 736:1583 crimson card across mobile & laptop so laptop displays identically to mobile */}
+    <div className="relative h-full w-full overflow-hidden sm:h-[94dvh] sm:max-h-[920px] sm:w-auto sm:aspect-[736/1583] sm:border sm:border-[#D8B36A]/45 sm:shadow-[0_24px_60px_rgba(38,4,8,0.55)]">
       <img
         src="/images/hoavanphongthu-mobile-red.webp"
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full select-none object-fill sm:hidden"
-      />
-      {/* Tablet / Desktop crimson artwork */}
-      <img
-        src="/images/hoavanphongthu-red.webp"
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 hidden h-full w-full select-none object-fill sm:block"
+        className="pointer-events-none absolute inset-0 h-full w-full select-none object-fill"
       />
 
-      {/* Safe upper-middle zone strictly above the top pink lotus bud */}
-      <div className="absolute inset-x-[9%] top-[11%] bottom-[31%] z-10 flex flex-col items-center justify-center text-center sm:top-[8.5%] sm:bottom-[41.5%]">
-        {/* Enlarged Scalloped Circular Song Hỷ (囍) Crest */}
-        <ScallopedSongHyMedallion className="h-36 w-36 shrink-0 drop-shadow-[0_12px_26px_rgba(45,5,10,0.48)] sm:h-32 sm:w-32 md:h-36 md:w-36" />
+      {/* Unified upper-middle safe zone strictly above the bottom pink lotus bud */}
+      <div className="absolute inset-x-[9%] top-[11%] bottom-[31%] z-10 flex flex-col items-center justify-center text-center">
+        {/* Enlarged Scalloped Circular Song Hỷ (囍) Crest scaled proportionally to card width */}
+        <ScallopedSongHyMedallion className="aspect-square w-[36%] max-w-[148px] shrink-0 drop-shadow-[0_12px_26px_rgba(45,5,10,0.48)]" />
 
         {/* Flowing "Wedding Invitation" script */}
         <p
           style={{ fontFamily: 'var(--font-invite-script)' }}
-          className="mt-4 text-[40px] leading-[1.03] text-[#FFFDF8] drop-shadow-[0_3px_10px_rgba(52,6,12,0.65)] sm:mt-4 sm:text-4xl md:text-5xl"
+          className="mt-4 text-[38px] leading-[1.03] text-[#FFFDF8] drop-shadow-[0_3px_10px_rgba(52,6,12,0.65)] sm:text-[42px]"
         >
           Wedding
           <span className="-mt-0.5 block">Invitation</span>
         </p>
 
         {guestName && (
-          <div className="mt-5 flex max-w-full flex-col items-center sm:mt-4">
-            <div className="flex items-center gap-2.5 sm:gap-3">
-              <span className="h-[1px] w-8 bg-gradient-to-r from-transparent to-[#ECD5A4] sm:w-10" />
+          <div className="mt-5 flex max-w-full flex-col items-center">
+            <div className="flex items-center gap-2.5">
+              <span className="h-[1px] w-8 bg-gradient-to-r from-transparent to-[#ECD5A4]" />
               <span className="font-sans text-[10px] font-semibold tracking-[0.28em] text-[#ECD5A4] uppercase">
                 Trân trọng kính mời
               </span>
-              <span className="h-[1px] w-8 bg-gradient-to-l from-transparent to-[#ECD5A4] sm:w-10" />
+              <span className="h-[1px] w-8 bg-gradient-to-l from-transparent to-[#ECD5A4]" />
             </div>
-            <p className="mt-2 max-w-full break-words font-display text-3xl leading-tight font-bold tracking-[0.05em] text-[#FFFDF8] drop-shadow-[0_2px_12px_rgba(236,213,164,0.45)] sm:text-3xl md:text-4xl">
+            <p className="mt-2 max-w-full break-words font-display text-3xl leading-tight font-bold tracking-[0.05em] text-[#FFFDF8] drop-shadow-[0_2px_12px_rgba(236,213,164,0.45)]">
               {guestName}
             </p>
             <div className="mt-2 h-[1px] w-28 bg-gradient-to-r from-transparent via-[#D8B36A] to-transparent" />
           </div>
         )}
 
-        <p className="mt-5 font-serif text-[13px] italic tracking-[0.08em] text-[#ECD5A4]/95 drop-shadow sm:mt-4 sm:text-xs">
+        <p className="mt-5 font-serif text-[13px] italic tracking-[0.08em] text-[#ECD5A4]/95 drop-shadow">
           {WEDDING_DATA.brand.tagline}
         </p>
       </div>
@@ -361,11 +353,11 @@ export const Chapter01Envelope: React.FC<Chapter01EnvelopeProps> = ({
       >
         <div
           ref={cardOverlayRef}
-          className="relative h-full w-full sm:h-auto sm:aspect-[736/1103] sm:w-[min(92vw,calc(90dvh*0.6673))] sm:max-w-[540px]"
+          className="relative h-full w-full sm:h-[94dvh] sm:max-h-[920px] sm:w-auto sm:aspect-[736/1583]"
         >
           <div
             ref={cranesRef}
-            className="pointer-events-none absolute top-[5.8%] left-[66%] aspect-square w-[27%] origin-center select-none will-change-transform sm:top-[8.2%] sm:left-[67%] sm:w-[25%]"
+            className="pointer-events-none absolute top-[5.8%] left-[66.5%] aspect-square w-[26.5%] origin-center select-none will-change-transform"
           >
             {/* Crane 2 (companion crane) */}
             <div ref={crane2GroupRef} className="absolute inset-0 will-change-transform">
