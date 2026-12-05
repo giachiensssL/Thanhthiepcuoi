@@ -67,6 +67,7 @@ export const GlobalChrome: React.FC<GlobalChromeProps> = ({
   const [liveWishes, setLiveWishes] = useState<RealtimeWishEntry[]>(() => loadLocalWishes());
   const [streamOffset, setStreamOffset] = useState(0);
   const [nowMs, setNowMs] = useState(() => Date.now());
+  const topWishIdRef = React.useRef<string | undefined>(liveWishes[0]?.id);
 
   // Pink Heart Livestream Reaction state
   const [floatingHearts, setFloatingHearts] = useState<FloatingHeart[]>([]);
@@ -92,15 +93,18 @@ export const GlobalChrome: React.FC<GlobalChromeProps> = ({
   // Sync real-time wishes for left-side livestream overlay
   useEffect(() => {
     let active = true;
-    void fetchWishes().then((list) => {
-      if (active) setLiveWishes(list);
-    });
-    const unsub = subscribeRealtimeWishes((list) => {
-      if (active) {
-        setLiveWishes(list);
+    const applyWishes = (list: RealtimeWishEntry[]) => {
+      if (!active) return;
+      const nextTopId = list[0]?.id;
+      if (nextTopId && nextTopId !== topWishIdRef.current) {
         setStreamOffset(0);
       }
-    });
+      topWishIdRef.current = nextTopId;
+      setLiveWishes(list);
+    };
+
+    void fetchWishes().then(applyWishes);
+    const unsub = subscribeRealtimeWishes(applyWishes);
     return () => {
       active = false;
       unsub();
@@ -144,13 +148,13 @@ export const GlobalChrome: React.FC<GlobalChromeProps> = ({
 
   const activeChapterObj = CHAPTERS.find((c) => c.id === activeChapter) ?? CHAPTERS[1];
 
-  // Pick up to 3 visible livestream items (newest first, gently cycling if > 3)
+  // Pick up to 2 visible livestream items (newest first, gently cycling across all wishes if > 2)
   const visibleStreamWishes = (() => {
     if (liveWishes.length === 0) return [];
-    if (liveWishes.length <= 3) return [...liveWishes].reverse();
+    if (liveWishes.length <= 2) return [...liveWishes].reverse();
     const start = streamOffset % liveWishes.length;
     const picked: RealtimeWishEntry[] = [];
-    for (let i = 0; i < 3; i += 1) {
+    for (let i = 0; i < 2; i += 1) {
       picked.push(liveWishes[(start + i) % liveWishes.length]);
     }
     return picked.reverse();
@@ -240,22 +244,22 @@ export const GlobalChrome: React.FC<GlobalChromeProps> = ({
             aria-live="polite"
             className="pointer-events-none absolute bottom-18 left-2.5 flex w-[182px] flex-col gap-1.5"
             style={{
-              maskImage: 'linear-gradient(to bottom, transparent 0%, black 22%, black 100%)',
-              WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, black 22%, black 100%)',
+              maskImage: 'linear-gradient(to bottom, transparent 0%, black 10%, black 100%)',
+              WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, black 10%, black 100%)',
             }}
           >
             <AnimatePresence initial={false}>
-              {visibleStreamWishes.map((w, idx) => {
+              {visibleStreamWishes.map((w) => {
                 const { relative } = formatRelativeTime(w.createdAt, nowMs);
-                const hideOldest = visibleStreamWishes.length >= 3 && idx === 0 ? 'hidden' : '';
                 return (
                   <motion.div
-                    key={`${w.id}-${streamOffset}`}
+                    key={w.id}
+                    layout
                     initial={{ opacity: 0, y: 18, scale: 0.96 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: -16 }}
                     transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                    className={`${hideOldest} rounded-xl border border-[#D8B36A]/45 bg-[#FFFDF8]/84 px-2.5 py-1.5 shadow-[0_6px_18px_rgba(73,48,35,0.12)] backdrop-blur-sm`}
+                    className="rounded-xl border border-[#D8B36A]/45 bg-[#FFFDF8]/84 px-2.5 py-1.5 shadow-[0_6px_18px_rgba(73,48,35,0.12)] backdrop-blur-sm"
                   >
                     <div className="flex items-baseline justify-between gap-2">
                       <span className="truncate font-serif text-[11px] font-semibold text-[#8F1728]">

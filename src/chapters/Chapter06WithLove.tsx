@@ -95,11 +95,14 @@ export const Chapter06WithLove: React.FC<Chapter06WithLoveProps> = ({ guestName 
       createdAt: Date.now(),
     };
 
-    await postWish(newEntry);
-    setWishText('');
-    setSubmittingWish(false);
-    setWishSentMessage('Đã gửi lời chúc thành công ♥');
-    window.setTimeout(() => setWishSentMessage(null), 3000);
+    try {
+      await postWish(newEntry);
+      setWishText('');
+      setWishSentMessage('Đã gửi lời chúc thành công ♥');
+      window.setTimeout(() => setWishSentMessage(null), 3000);
+    } finally {
+      setSubmittingWish(false);
+    }
   };
 
   // C. Wedding Gift Box State
